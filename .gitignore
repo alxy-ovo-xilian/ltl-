@@ -1,4 +1,4 @@
-# ---- Java / Maven ----
+﻿# ---- Java / Maven ----
 backend/target/
 *.class
 *.jar
@@ -34,3 +34,7 @@ logs/
 # ---- OS ----
 Thumbs.db
 desktop.ini
+
+# Word 临时锁文件
+~$*.docx
+
