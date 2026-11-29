@@ -19,6 +19,14 @@
           <el-icon><HomeFilled /></el-icon>
           <template #title>首页</template>
         </el-menu-item>
+        <el-menu-item index="/club">
+          <el-icon><Flag /></el-icon>
+          <template #title>跑团广场</template>
+        </el-menu-item>
+        <el-menu-item index="/activity">
+          <el-icon><Calendar /></el-icon>
+          <template #title>活动管理</template>
+        </el-menu-item>
         <el-menu-item v-if="userStore.hasRole('ADMIN')" index="/system/user">
           <el-icon><User /></el-icon>
           <template #title>用户管理</template>

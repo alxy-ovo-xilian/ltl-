@@ -20,6 +20,30 @@ const routes = [
         meta: { title: '首页' }
       },
       {
+        path: 'club',
+        name: 'ClubList',
+        component: () => import('@/views/club/index.vue'),
+        meta: { title: '跑团广场' }
+      },
+      {
+        path: 'club/detail/:id',
+        name: 'ClubDetail',
+        component: () => import('@/views/club/detail.vue'),
+        meta: { title: '跑团详情' }
+      },
+      {
+        path: 'activity',
+        name: 'ActivityList',
+        component: () => import('@/views/activity/index.vue'),
+        meta: { title: '活动管理' }
+      },
+      {
+        path: 'activity/detail/:id',
+        name: 'ActivityDetail',
+        component: () => import('@/views/activity/detail.vue'),
+        meta: { title: '活动详情' }
+      },
+      {
         path: 'system/user',
         name: 'SystemUser',
         component: () => import('@/views/system/user.vue'),
