@@ -43,3 +43,11 @@ desktop.ini
 .my.cnf
 *.cnf
 
+
+# 前端临时构建目录与截图
+frontend/.tmp/
+frontend/_shots/
+frontend/_vite.log
+backend/_app.log
+backend/_app.log.err
+

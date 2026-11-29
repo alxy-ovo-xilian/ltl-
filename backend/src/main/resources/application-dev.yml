@@ -1,0 +1,19 @@
+# 开发环境配置（本文件不应提交真实密码，实际部署用环境变量覆盖）
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/runclub?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+
+runclub:
+  jwt:
+    # 生产环境务必用环境变量 JWT_SECRET 覆盖（>=32字符）
+    secret: ${JWT_SECRET:runclub-dev-secret-key-please-change-in-prod-0123456789}
+    expire-seconds: 7200
+  upload:
+    path: ${UPLOAD_PATH:./upload}
+
+logging:
+  level:
+    com.ltl.runclub: debug
