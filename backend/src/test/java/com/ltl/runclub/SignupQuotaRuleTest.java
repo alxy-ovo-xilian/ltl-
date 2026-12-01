@@ -2,9 +2,11 @@ package com.ltl.runclub;
 
 import com.ltl.runclub.module.activity.entity.Activity;
 import com.ltl.runclub.module.activity.mapper.ActivityMapper;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -25,6 +27,14 @@ class SignupQuotaRuleTest {
     @Autowired
     private ActivityMapper activityMapper;
 
+    private static final String TEST_TITLE = "__UNIT_TEST_防超卖__";
+
+    /** 无论测试成败都清理，避免污染演示库 */
+    @AfterEach
+    void cleanup() {
+        activityMapper.delete(Wrappers.<Activity>lambdaQuery().eq(Activity::getTitle, TEST_TITLE));
+    }
+
     @Test
     void concurrentOccupy_neverExceedQuota() throws InterruptedException {
         int quota = 50;
@@ -32,7 +42,7 @@ class SignupQuotaRuleTest {
         Activity a = new Activity();
         a.setClubId(1L);
         a.setTypeCode("9");
-        a.setTitle("单元测试-防超卖");
+        a.setTitle(TEST_TITLE);
         a.setStartTime(LocalDateTime.now().plusDays(1));
         a.setEndTime(LocalDateTime.now().plusDays(1).plusHours(1));
         a.setSignDeadline(LocalDateTime.now().plusHours(1));
@@ -68,8 +78,5 @@ class SignupQuotaRuleTest {
 
         assertTrue(after.getEnrolledCount() <= quota, "enrolled_count 不得超过名额(防超卖)");
         assertTrue(success.get() <= quota, "成功占位次数不得超过名额");
-
-        // 清理
-        activityMapper.deleteById(a.getId());
     }
 }
