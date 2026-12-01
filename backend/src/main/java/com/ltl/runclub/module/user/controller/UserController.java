@@ -37,8 +37,8 @@ public class UserController {
         if (username != null && !username.isBlank()) {
             wrapper.like(SysUser::getUsername, username);
         }
-        // 不返回密码字段
-        wrapper.select(SysUser.class, info -> !info.getColumn().equals("credential"));
+        // 查询层不取密码列（实体密码字段已 @JsonIgnore，双重保险）
+        wrapper.select(SysUser.class, info -> !"credential".equals(info.getProperty()));
         Page<SysUser> result = userMapper.selectPage(page, wrapper);
         List<SysUser> list = result.getRecords();
         return Result.ok(PageResult.of(result.getTotal(), result.getCurrent(), result.getSize(), list));

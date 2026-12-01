@@ -9,6 +9,7 @@ import com.ltl.runclub.module.activity.entity.Activity;
 import com.ltl.runclub.module.activity.entity.ActivityGroup;
 import com.ltl.runclub.module.activity.service.ActivityService;
 import com.ltl.runclub.module.activity.service.SignupService;
+import com.ltl.runclub.module.club.service.ClubAccessService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -24,16 +25,19 @@ public class ActivityController {
 
     private final ActivityService activityService;
     private final SignupService signupService;
+    private final ClubAccessService clubAccessService;
 
     @Operation(summary = "发布活动（草稿）")
     @PostMapping
     public Result<Long> create(@RequestBody ActivityCreateDTO dto) {
+        clubAccessService.requireManager(dto.getActivity().getClubId());
         return Result.ok(activityService.create(dto.getActivity(), dto.getGroupQuotas(), UserContext.requireUserId()));
     }
 
     @Operation(summary = "编辑活动")
     @PutMapping("/{id}")
     public Result<Void> update(@PathVariable Long id, @RequestBody ActivityCreateDTO dto) {
+        clubAccessService.requireManager(activityService.getOrThrow(id).getClubId());
         activityService.update(id, dto.getActivity(), dto.getGroupQuotas());
         return Result.ok();
     }
@@ -41,6 +45,7 @@ public class ActivityController {
     @Operation(summary = "提交审核")
     @PostMapping("/{id}/submit")
     public Result<Void> submit(@PathVariable Long id) {
+        clubAccessService.requireManager(activityService.getOrThrow(id).getClubId());
         activityService.submit(id);
         return Result.ok();
     }
@@ -57,6 +62,7 @@ public class ActivityController {
     @Operation(summary = "取消活动")
     @PostMapping("/{id}/cancel")
     public Result<Void> cancel(@PathVariable Long id) {
+        clubAccessService.requireManager(activityService.getOrThrow(id).getClubId());
         activityService.cancel(id);
         signupService.cancelByActivity(id);
         return Result.ok();

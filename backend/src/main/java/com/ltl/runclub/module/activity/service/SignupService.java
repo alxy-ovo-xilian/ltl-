@@ -13,6 +13,8 @@ import com.ltl.runclub.module.activity.mapper.ActivityGroupMapper;
 import com.ltl.runclub.module.activity.mapper.ActivityMapper;
 import com.ltl.runclub.module.activity.mapper.ActivitySignupMapper;
 import com.ltl.runclub.module.activity.mapper.ActivityWaitlistMapper;
+import com.ltl.runclub.module.club.entity.ClubMember;
+import com.ltl.runclub.module.club.mapper.ClubMemberMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DuplicateKeyException;
@@ -37,6 +39,7 @@ public class SignupService {
     private final ActivitySignupMapper signupMapper;
     private final ActivityWaitlistMapper waitlistMapper;
     private final ActivityService activityService;
+    private final ClubMemberMapper clubMemberMapper;
 
     /**
      * 报名：返回 signupId；名额满则抛 QUOTA_FULL 并自动加入候补
@@ -45,6 +48,15 @@ public class SignupService {
     public Long signup(Long activityId, Long userId, Long groupId,
                        String emergencyName, String emergencyPhone, Integer source) {
         Activity activity = activityService.getOrThrow(activityId);
+
+        // 报名资格校验：必须是本跑团有效成员
+        Long memberCount = clubMemberMapper.selectCount(Wrappers.<ClubMember>lambdaQuery()
+                .eq(ClubMember::getClubId, activity.getClubId())
+                .eq(ClubMember::getUserId, userId)
+                .eq(ClubMember::getStatus, 1));
+        if (memberCount == 0) {
+            throw new BusinessException(ErrorCode.NOT_CLUB_MEMBER, "仅本跑团成员可报名");
+        }
 
         // 活动状态校验：仅报名中可报名
         if (activity.getStatus() != 2) {

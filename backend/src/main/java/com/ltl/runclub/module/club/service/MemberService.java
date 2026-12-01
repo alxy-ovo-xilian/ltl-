@@ -5,11 +5,13 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.ltl.runclub.common.exception.BusinessException;
 import com.ltl.runclub.common.result.ErrorCode;
 import com.ltl.runclub.common.result.PageResult;
+import com.ltl.runclub.module.club.entity.Club;
 import com.ltl.runclub.module.club.entity.ClubGroup;
 import com.ltl.runclub.module.club.entity.ClubJoinApply;
 import com.ltl.runclub.module.club.entity.ClubMember;
 import com.ltl.runclub.module.club.mapper.ClubGroupMapper;
 import com.ltl.runclub.module.club.mapper.ClubJoinApplyMapper;
+import com.ltl.runclub.module.club.mapper.ClubMapper;
 import com.ltl.runclub.module.club.mapper.ClubMemberMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -28,10 +30,16 @@ public class MemberService {
     private final ClubJoinApplyMapper applyMapper;
     private final ClubMemberMapper memberMapper;
     private final ClubGroupMapper groupMapper;
+    private final ClubMapper clubMapper;
 
-    /** 提交入团申请（或邀请码直接入团） */
+    /** 提交入团申请（或邀请码直接入团），加入方式与邀请码以数据库为准 */
     @Transactional
-    public void apply(Long clubId, Long userId, String remark, String inviteCode, String clubInviteCode, Integer joinType) {
+    public void apply(Long clubId, Long userId, String remark, String inviteCode) {
+        Club club = clubMapper.selectById(clubId);
+        if (club == null) throw new BusinessException(ErrorCode.CLUB_NOT_FOUND);
+        if (club.getAuditStatus() != null && club.getAuditStatus() != 1) {
+            throw new BusinessException(ErrorCode.CLUB_NOT_FOUND, "跑团尚未通过入驻审核");
+        }
         // 已是成员
         ClubMember exist = memberMapper.selectOne(Wrappers.<ClubMember>lambdaQuery()
                 .eq(ClubMember::getClubId, clubId).eq(ClubMember::getUserId, userId));
@@ -39,7 +47,8 @@ public class MemberService {
             throw new BusinessException(ErrorCode.ALREADY_IN_CLUB);
         }
         // 邀请码入团：校验通过直接成为成员
-        if (joinType != null && joinType == 2 && inviteCode != null && inviteCode.equals(clubInviteCode)) {
+        if (club.getJoinType() != null && club.getJoinType() == 2
+                && inviteCode != null && inviteCode.equals(club.getInviteCode())) {
             joinDirect(clubId, userId);
             return;
         }
@@ -167,6 +176,19 @@ public class MemberService {
             throw new BusinessException(ErrorCode.NOT_CLUB_MEMBER);
         }
         return m;
+    }
+
+    /** 用于控制器按申请做数据范围校验，避免先审核后鉴权 */
+    public Long getApplyClubId(Long applyId) {
+        ClubJoinApply apply = applyMapper.selectById(applyId);
+        if (apply == null) throw new BusinessException(ErrorCode.APPLY_STATUS_ERROR, "申请不存在");
+        return apply.getClubId();
+    }
+
+    public Long getGroupClubId(Long groupId) {
+        ClubGroup group = groupMapper.selectById(groupId);
+        if (group == null) throw new BusinessException(ErrorCode.CLUB_NOT_FOUND, "配速分组不存在");
+        return group.getClubId();
     }
 
     // ========== 配速分组 ==========

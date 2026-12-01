@@ -8,6 +8,8 @@ import com.ltl.runclub.common.result.Result;
 import com.ltl.runclub.module.activity.dto.SignupDTO;
 import com.ltl.runclub.module.activity.entity.ActivitySignup;
 import com.ltl.runclub.module.activity.service.SignupService;
+import com.ltl.runclub.module.activity.service.ActivityService;
+import com.ltl.runclub.module.club.service.ClubAccessService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -20,6 +22,8 @@ import org.springframework.web.bind.annotation.*;
 public class SignupController {
 
     private final SignupService signupService;
+    private final ActivityService activityService;
+    private final ClubAccessService clubAccessService;
 
     @Operation(summary = "报名（名额满自动转候补）")
     @PostMapping("/activities/{id}/signup")
@@ -61,12 +65,14 @@ public class SignupController {
             @RequestParam(defaultValue = "10") long pageSize,
             @RequestParam(required = false) Integer status,
             @RequestParam(required = false) Long groupId) {
+        clubAccessService.requireManager(activityService.getOrThrow(id).getClubId());
         return Result.ok(signupService.pageSignups(id, pageNum, pageSize, status, groupId));
     }
 
     @Operation(summary = "移除报名（团长）")
     @DeleteMapping("/activities/{id}/signups/{userId}")
     public Result<Void> removeByCaptain(@PathVariable Long id, @PathVariable Long userId) {
+        clubAccessService.requireManager(activityService.getOrThrow(id).getClubId());
         signupService.cancel(id, userId, true);
         return Result.ok();
     }

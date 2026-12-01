@@ -1,12 +1,11 @@
 package com.ltl.runclub.module.club.controller;
 
-import com.ltl.runclub.common.auth.LoginUser;
 import com.ltl.runclub.common.auth.RequireRole;
 import com.ltl.runclub.common.auth.UserContext;
-import com.ltl.runclub.common.exception.ForbiddenException;
 import com.ltl.runclub.common.result.PageResult;
 import com.ltl.runclub.common.result.Result;
 import com.ltl.runclub.module.club.entity.Club;
+import com.ltl.runclub.module.club.service.ClubAccessService;
 import com.ltl.runclub.module.club.service.ClubService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -22,6 +21,7 @@ import java.util.Map;
 public class ClubController {
 
     private final ClubService clubService;
+    private final ClubAccessService clubAccessService;
 
     @Operation(summary = "创建/申请入驻跑团")
     @PostMapping
@@ -50,7 +50,7 @@ public class ClubController {
     @PutMapping("/{id}")
     public Result<Void> update(@PathVariable Long id, @RequestBody Club club) {
         // 校验团长
-        requireCaptainOf(id);
+        clubAccessService.requireManager(id);
         clubService.update(id, club, UserContext.requireUserId());
         return Result.ok();
     }
@@ -63,15 +63,5 @@ public class ClubController {
                               @RequestParam(required = false) String reason) {
         clubService.audit(id, pass, reason);
         return Result.ok();
-    }
-
-    private void requireCaptainOf(Long clubId) {
-        LoginUser user = UserContext.require();
-        var detail = clubService.getOrThrow(clubId);
-        boolean isOwner = detail.getOwnerId() != null && detail.getOwnerId().equals(user.getUserId());
-        boolean isAdmin = user.getRoles() != null && user.getRoles().contains("ADMIN");
-        if (!isOwner && !isAdmin) {
-            throw new ForbiddenException("仅团长或管理员可操作");
-        }
     }
 }
