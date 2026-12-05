@@ -1,3 +1,13 @@
+/* ===== 爱莉希雅主题 · 全局样式 ===== */
+:root {
+  --elysia-pink: #f7c8e0;
+  --elysia-rose: #e9a6c4;
+  --elysia-violet: #b892d0;
+  --elysia-deep: #6e4e8e;
+  --elysia-lilac: #d9c2ec;
+  --elysia-bg: #faf1f8;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -9,18 +19,54 @@ html, body, #app {
   font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB',
     'Microsoft YaHei', Arial, sans-serif;
   font-size: 14px;
-  color: #303133;
+  color: #4a3a5c;
 }
 
-// 滚动条
+/* 滚动条 */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-thumb {
-  background: #c0c4cc;
+  background: linear-gradient(180deg, #e9a6c4, #b892d0);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-track {
-  background: #f5f7fa;
+  background: #f7edf5;
+}
+
+/* ===== Element Plus 主题色覆盖 ===== */
+:root {
+  --el-color-primary: #b892d0;
+  --el-color-primary-light-3: #c9a7dd;
+  --el-color-primary-light-5: #d9c2ec;
+  --el-color-primary-light-7: #eadcf3;
+  --el-color-primary-light-8: #f2e9f8;
+  --el-color-primary-light-9: #faf4fc;
+  --el-color-primary-dark-2: #a97cc4;
+}
+
+/* 卡片与表格统一粉紫风 */
+.el-card {
+  border-radius: 14px !important;
+  border: 1px solid rgba(233, 166, 196, 0.35) !important;
+  box-shadow: 0 8px 24px rgba(200, 160, 200, 0.16) !important;
+}
+.el-card__header {
+  background: linear-gradient(90deg, rgba(247, 200, 224, 0.35), rgba(217, 194, 236, 0.25)) !important;
+  border-bottom: 1px solid rgba(233, 166, 196, 0.3) !important;
+  border-radius: 14px 14px 0 0 !important;
+  color: var(--elysia-deep) !important;
+  font-weight: 600;
+}
+.el-table th.el-table__cell {
+  background: rgba(217, 194, 236, 0.28) !important;
+  color: var(--elysia-deep) !important;
+}
+.el-button--primary {
+  background: linear-gradient(135deg, #e9a6c4 0%, #b892d0 100%) !important;
+  border: none !important;
+}
+.el-button--primary:hover {
+  opacity: 0.9;
 }

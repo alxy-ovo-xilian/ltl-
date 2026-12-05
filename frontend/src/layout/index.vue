@@ -10,9 +10,9 @@
         :default-active="activeMenu"
         :collapse="isCollapse"
         :collapse-transition="false"
-        background-color="#304156"
-        text-color="#bfcbd9"
-        active-text-color="#409eff"
+        background-color="transparent"
+        text-color="#f3e3f5"
+        active-text-color="#ffffff"
         router
       >
         <el-menu-item index="/dashboard">
@@ -104,9 +104,13 @@ function handleCommand(command) {
 </script>
 
 <style scoped lang="scss">
+/* ===== 爱莉希雅主题：粉紫 ===== */
 .layout-container { height: 100vh; }
+
 .sidebar {
-  background-color: #304156;
+  position: relative;
+  background: linear-gradient(180deg, #c9a7dd 0%, #b892d0 40%, #a97cc4 100%);
+  box-shadow: 4px 0 18px rgba(169, 124, 196, 0.35);
   transition: width 0.28s;
   overflow: hidden;
   .logo {
@@ -116,22 +120,49 @@ function handleCommand(command) {
     justify-content: center;
     gap: 8px;
     color: #fff;
-    background-color: #263445;
-    .logo-text { font-size: 15px; font-weight: 600; white-space: nowrap; }
+    background: rgba(255, 255, 255, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    .logo-text { font-size: 15px; font-weight: 700; white-space: nowrap; letter-spacing: 1px; }
   }
-  :deep(.el-menu) { border-right: none; }
+  :deep(.el-menu) { border-right: none; background: transparent; }
+  :deep(.el-menu-item) {
+    color: #f6e9fa;
+    margin: 6px 10px;
+    border-radius: 10px;
+    transition: all 0.22s;
+  }
+  :deep(.el-menu-item:hover) {
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+  }
+  :deep(.el-menu-item.is-active) {
+    background: linear-gradient(135deg, #f7c8e0 0%, #e9a6c4 100%);
+    color: #6e4e8e !important;
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgba(233, 166, 196, 0.55);
+  }
 }
+
 .topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #fff;
-  border-bottom: 1px solid #e6e6e6;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(233, 166, 196, 0.3);
+  box-shadow: 0 2px 12px rgba(200, 160, 200, 0.12);
   padding: 0 16px;
   .left { display: flex; align-items: center; gap: 14px; }
-  .collapse-btn { font-size: 20px; cursor: pointer; color: #606266; }
+  .collapse-btn { font-size: 20px; cursor: pointer; color: #a98bbd; }
   .user-info { display: flex; align-items: center; gap: 8px; cursor: pointer; }
-  .nickname { font-size: 14px; color: #303133; }
+  .nickname { font-size: 14px; color: #6e4e8e; font-weight: 500; }
 }
-.main-content { background: #f0f2f5; padding: 16px; }
+
+.main-content {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(247, 200, 224, 0.35) 0%, transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(201, 176, 232, 0.35) 0%, transparent 40%),
+    linear-gradient(135deg, #faf1f8 0%, #f3ecfa 100%);
+  padding: 16px;
+}
 </style>
