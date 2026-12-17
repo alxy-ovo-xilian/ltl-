@@ -27,11 +27,12 @@ public class CheckinController {
     private final ActivityService activityService;
     private final ClubAccessService clubAccessService;
 
-    @Operation(summary = "团长生成签到码")
+    @Operation(summary = "团长生成签到码（可自定义≤15字符，留空则自动生成）")
     @PostMapping("/activities/{id}/checkin-code")
-    public Result<CheckinCodeVO> generateCode(@PathVariable Long id) {
+    public Result<CheckinCodeVO> generateCode(@PathVariable Long id,
+                                              @RequestParam(required = false) String customCode) {
         clubAccessService.requireManager(activityService.getOrThrow(id).getClubId());
-        return Result.ok(checkinService.generateCode(id, UserContext.requireUserId()));
+        return Result.ok(checkinService.generateCode(id, UserContext.requireUserId(), customCode));
     }
 
     @Operation(summary = "跑友扫码签到（需登录，身份取自 JWT，令牌仅作活动签到码防串用）")

@@ -1,8 +1,8 @@
 import request from '@/utils/request'
 
 // ===== 签到码 =====
-export function generateCheckinCode(activityId) {
-  return request({ url: `/activities/${activityId}/checkin-code`, method: 'post' })
+export function generateCheckinCode(activityId, customCode) {
+  return request({ url: `/activities/${activityId}/checkin-code`, method: 'post', params: { customCode } })
 }
 // ===== 扫码签到 =====
 export function checkin(data) {

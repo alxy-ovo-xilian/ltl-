@@ -51,15 +51,34 @@ public class CheckinService {
     // ==================== 生成签到码 ====================
 
     /**
-     * 团长生成签到码：随机令牌 + SHA-256 摘要入库，返回明文令牌与过期时间。
+     * 团长生成签到码：可自定义（≤15字符）或系统自动生成 8 位短码。
+     * 二维码内容即该签到码本身；SHA-256 摘要入库，返回明文码与过期时间。
      * expire_time = 活动结束时间 + 宽限（宽限默认取 signWindowAfter 分钟，与签到窗口一致）。
      */
     @Transactional
-    public CheckinCodeVO generateCode(Long activityId, Long operatorId) {
+    public CheckinCodeVO generateCode(Long activityId, Long operatorId, String customCode) {
         Activity activity = activityService.getOrThrow(activityId);
 
-        String token = randomToken();
-        String hash = sha256Hex(token);
+        // 自定义码：团长输入则校验并采用；否则自动生成短码
+        String code;
+        if (customCode != null && !customCode.isBlank()) {
+            code = customCode.trim();
+            if (code.length() > 15) {
+                throw new BusinessException(ErrorCode.PARAM_ERROR, "签到码不能超过15个字符");
+            }
+        } else {
+            code = randomShortCode();
+        }
+
+        // 同活动内签到码不重复（含历史失效码，避免混淆）
+        Long dup = checkinCodeMapper.selectCount(Wrappers.<CheckinCode>lambdaQuery()
+                .eq(CheckinCode::getActivityId, activityId)
+                .eq(CheckinCode::getCodeToken, code));
+        if (dup > 0) {
+            throw new BusinessException(ErrorCode.PARAM_ERROR, "该签到码已被使用，请换一个");
+        }
+
+        String hash = sha256Hex(code);
         LocalDateTime expire = activity.getEndTime() != null
                 ? activity.getEndTime().plusMinutes(Math.max(activity.getSignWindowAfter() == null ? 0 : activity.getSignWindowAfter(), 30))
                 : LocalDateTime.now().plusMinutes(30);
@@ -70,16 +89,16 @@ public class CheckinService {
                 .eq(CheckinCode::getStatus, 1)
                 .set(CheckinCode::getStatus, 0));
 
-        CheckinCode code = new CheckinCode();
-        code.setActivityId(activityId);
-        code.setCodeToken(token);
-        code.setTokenHash(hash);
-        code.setExpireTime(expire);
-        code.setStatus(1);
-        code.setCreateBy(operatorId);
-        checkinCodeMapper.insert(code);
+        CheckinCode entity = new CheckinCode();
+        entity.setActivityId(activityId);
+        entity.setCodeToken(code);
+        entity.setTokenHash(hash);
+        entity.setExpireTime(expire);
+        entity.setStatus(1);
+        entity.setCreateBy(operatorId);
+        checkinCodeMapper.insert(entity);
 
-        return new CheckinCodeVO(token, expire);
+        return new CheckinCodeVO(code, expire);
     }
 
     // ==================== 扫码签到 ====================
@@ -287,10 +306,14 @@ public class CheckinService {
         return status != null && (status == 2 || status == 3 || status == 4);
     }
 
-    private String randomToken() {
-        byte[] bytes = new byte[16];
-        SECURE_RANDOM.nextBytes(bytes);
-        return HexFormat.of().formatHex(bytes);
+    /** 自动生成 8 位短签到码（数字+大写字母，去除易混淆的 0/O/1/I） */
+    private String randomShortCode() {
+        final String CHARS = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+        StringBuilder sb = new StringBuilder(8);
+        for (int i = 0; i < 8; i++) {
+            sb.append(CHARS.charAt(SECURE_RANDOM.nextInt(CHARS.length())));
+        }
+        return sb.toString();
     }
 
     private String sha256Hex(String input) {
