@@ -113,8 +113,18 @@ html, body, #app {
   box-shadow: 0 6px 16px rgba(184, 146, 208, 0.4);
 }
 
-/* 链接文字：蓝瞳点缀色（少而精） */
-.el-button.is-link.el-button--primary { color: var(--elysia-sky-deep) !important; }
+/* 链接按钮：保持文字链接样式（不要渐变背景），用蓝瞳点缀色 */
+.el-button.is-link.el-button--primary {
+  background: transparent !important;
+  border: none !important;
+  color: var(--elysia-sky-deep) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+.el-button.is-link.el-button--primary:hover {
+  background: rgba(143, 185, 230, 0.12) !important;
+  box-shadow: none !important;
+}
 
 /* 页面级标题 */
 .page-title {
