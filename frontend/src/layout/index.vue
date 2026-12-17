@@ -3,7 +3,7 @@
     <!-- 侧边栏 -->
     <el-aside :width="isCollapse ? '64px' : '220px'" class="sidebar">
       <div class="logo">
-        <el-icon :size="26"><Stopwatch /></el-icon>
+        <img class="logo-mark" :src="elysiaMark" alt="爱莉希雅" />
         <span v-show="!isCollapse" class="logo-text">路跑社群管理</span>
       </div>
       <el-menu
@@ -45,6 +45,7 @@
             <el-breadcrumb-item :to="{ path: '/dashboard' }">首页</el-breadcrumb-item>
             <el-breadcrumb-item v-if="route.meta.title">{{ route.meta.title }}</el-breadcrumb-item>
           </el-breadcrumb>
+          <span class="greeting">✦ 今天也要好好跑呀♪</span>
         </div>
         <div class="right">
           <el-dropdown @command="handleCommand">
@@ -82,6 +83,7 @@ import { ref, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessageBox, ElMessage } from 'element-plus'
 import { useUserStore } from '@/store/user'
+import elysiaMark from '@/assets/elysia/elysia-mark.png'
 
 const route = useRoute()
 const router = useRouter()
@@ -123,6 +125,7 @@ function handleCommand(command) {
     background: rgba(255, 255, 255, 0.14);
     border-bottom: 1px solid rgba(255, 255, 255, 0.18);
     .logo-text { font-size: 15px; font-weight: 700; white-space: nowrap; letter-spacing: 1px; }
+    .logo-mark { width: 30px; height: 26px; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(120, 80, 140, 0.35)); }
   }
   :deep(.el-menu) { border-right: none; background: transparent; }
   :deep(.el-menu-item) {
@@ -154,6 +157,7 @@ function handleCommand(command) {
   padding: 0 16px;
   .left { display: flex; align-items: center; gap: 14px; }
   .collapse-btn { font-size: 20px; cursor: pointer; color: #a98bbd; }
+  .greeting { font-size: 13px; color: #c096c2; margin-left: 8px; letter-spacing: 0.5px; }
   .user-info { display: flex; align-items: center; gap: 8px; cursor: pointer; }
   .nickname { font-size: 14px; color: #6e4e8e; font-weight: 500; }
 }

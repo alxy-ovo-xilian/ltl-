@@ -37,8 +37,9 @@
         </el-table-column>
         <el-table-column prop="emergencyName" label="紧急联系人" width="130" />
         <el-table-column prop="emergencyPhone" label="联系电话" width="130" />
+        <template #empty><ElysiaEmpty text="还没有人报名，快来当第一个吧♪" /></template>
       </el-table>
-      <el-empty v-if="signups.length===0" description="暂无报名" />
+      
     </el-card>
 
     <!-- 报名弹窗 -->
@@ -63,6 +64,7 @@ import { ref, reactive, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { getActivity, signup, pageSignups } from '@/api/activity'
+import ElysiaEmpty from '@/components/ElysiaEmpty.vue'
 
 const route = useRoute()
 const id = route.params.id

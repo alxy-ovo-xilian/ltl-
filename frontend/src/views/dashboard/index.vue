@@ -2,11 +2,17 @@
   <div class="dashboard">
     <el-card shadow="never" class="welcome-card">
       <div class="welcome">
-        <h2>👋 你好，{{ userStore.userInfo?.nickname || userStore.userInfo?.username }}</h2>
-        <p>欢迎使用路跑社群活动组织与签到管理系统</p>
-        <div class="roles">
-          当前身份：
-          <el-tag v-for="r in userStore.roles" :key="r" size="small" style="margin-right:6px">{{ roleLabel(r) }}</el-tag>
+        <div class="welcome-text">
+          <h2>👋 你好，{{ userStore.userInfo?.nickname || userStore.userInfo?.username }}</h2>
+          <p>欢迎使用路跑社群活动组织与签到管理系统</p>
+          <div class="roles">
+            当前身份：
+            <el-tag v-for="r in userStore.roles" :key="r" size="small" style="margin-right:6px">{{ roleLabel(r) }}</el-tag>
+          </div>
+        </div>
+        <div class="welcome-elysia">
+          <img :src="elysiaNeutral" alt="爱莉希雅" class="welcome-char" />
+          <div class="welcome-quote">✦ 要不要一起跑一场？</div>
         </div>
       </div>
     </el-card>
@@ -41,6 +47,7 @@
 
 <script setup>
 import { useUserStore } from '@/store/user'
+import elysiaNeutral from '@/assets/elysia/character-neutral.webp'
 
 const userStore = useUserStore()
 
@@ -63,9 +70,19 @@ const stats = [
 <style scoped lang="scss">
 .welcome-card { margin-bottom: 16px; }
 .welcome {
-  h2 { margin: 0 0 8px; font-size: 20px; }
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  h2 { margin: 0 0 8px; font-size: 20px; color: #6e4e8e; }
   p { color: #909399; margin: 0 0 10px; }
   .roles { font-size: 14px; color: #606266; }
+}
+.welcome-elysia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  .welcome-char { width: 92px; height: auto; filter: drop-shadow(0 6px 12px rgba(180, 120, 190, 0.25)); }
+  .welcome-quote { font-size: 12px; color: #b58cc5; font-style: italic; }
 }
 .stat-row { margin-bottom: 16px; }
 .stat-item { display: flex; align-items: center; gap: 16px; }

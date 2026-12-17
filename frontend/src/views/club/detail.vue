@@ -31,7 +31,8 @@
               </template>
             </el-table-column>
             <el-table-column prop="joinTime" label="加入时间" width="180" />
-          </el-table>
+            <template #empty><ElysiaEmpty text="暂无入团申请~" mood="tea" /></template>
+      </el-table>
         </el-card>
       </el-tab-pane>
 
@@ -58,7 +59,7 @@
               </template>
             </el-table-column>
           </el-table>
-          <el-empty v-if="applies.length === 0" description="暂无申请" />
+          
         </el-card>
       </el-tab-pane>
 
@@ -86,6 +87,7 @@ import { useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus } from '@element-plus/icons-vue'
 import { getClub, pageMembers, pageApplies, auditApply, listGroups, createGroup } from '@/api/club'
+import ElysiaEmpty from '@/components/ElysiaEmpty.vue'
 
 const route = useRoute()
 const clubId = route.params.id

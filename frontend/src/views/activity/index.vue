@@ -28,8 +28,9 @@
             <el-button v-if="row.status===2||row.status===3" link type="danger" size="small" @click="doCancel(row.id)">取消</el-button>
           </template>
         </el-table-column>
+        <template #empty><ElysiaEmpty text="暂时没有活动，发布一个吧♪" /></template>
       </el-table>
-      <el-empty v-if="!loading && list.length===0" description="暂无活动" />
+      
     </el-card>
 
     <!-- 发布活动 -->
@@ -74,6 +75,7 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus } from '@element-plus/icons-vue'
 import { pageActivities, createActivity, submitActivity, auditActivity, cancelActivity } from '@/api/activity'
 import { pageClubs } from '@/api/club'
+import ElysiaEmpty from '@/components/ElysiaEmpty.vue'
 
 const loading = ref(false)
 const list = ref([])

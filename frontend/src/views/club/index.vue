@@ -26,8 +26,9 @@
             <el-button v-if="row.auditStatus === 1" link type="success" size="small" @click="openApply(row)">申请加入</el-button>
           </template>
         </el-table-column>
+        <template #empty><ElysiaEmpty text="暂时没有跑团，创建一个吧♪" /></template>
       </el-table>
-      <el-empty v-if="!loading && list.length === 0" description="暂无跑团" />
+      
     </el-card>
 
     <!-- 创建跑团 -->
@@ -68,6 +69,7 @@ import { ref, reactive, onMounted } from 'vue'
 import { ElMessage } from 'element-plus'
 import { Plus } from '@element-plus/icons-vue'
 import { pageClubs, createClub, applyJoin } from '@/api/club'
+import ElysiaEmpty from '@/components/ElysiaEmpty.vue'
 
 const loading = ref(false)
 const list = ref([])

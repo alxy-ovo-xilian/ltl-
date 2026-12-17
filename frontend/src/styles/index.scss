@@ -1,11 +1,37 @@
-/* ===== 爱莉希雅主题 · 全局样式 ===== */
+/* ===== 爱莉希雅主题 · 全局样式（含设计令牌） ===== */
 :root {
+  /* ---- 色板：粉紫色（既有） ---- */
   --elysia-pink: #f7c8e0;
   --elysia-rose: #e9a6c4;
   --elysia-violet: #b892d0;
   --elysia-deep: #6e4e8e;
   --elysia-lilac: #d9c2ec;
   --elysia-bg: #faf1f8;
+  /* ---- 色板：角色“蓝瞳”点缀（角色设定：粉发、蓝瞳） ---- */
+  --elysia-sky: #8fb9e6;
+  --elysia-sky-deep: #5e8cc0;
+  /* ---- 文字 / 中性 ---- */
+  --elysia-text: #4a3a5c;
+  --elysia-text-sub: #8f7fa5;
+  --elysia-text-mute: #a98bbd;
+
+  /* ---- 圆角 ---- */
+  --elysia-radius-sm: 8px;
+  --elysia-radius: 14px;
+  --elysia-radius-lg: 20px;
+
+  /* ---- 阴影 ---- */
+  --elysia-shadow: 0 8px 24px rgba(200, 160, 200, 0.16);
+  --elysia-shadow-hover: 0 12px 30px rgba(184, 146, 208, 0.28);
+
+  /* ---- 间距 ---- */
+  --elysia-gap: 16px;
+  --elysia-gap-sm: 8px;
+
+  /* ---- 字号 ---- */
+  --elysia-fs-title: 20px;
+  --elysia-fs-normal: 14px;
+  --elysia-fs-small: 12px;
 }
 
 * {
@@ -19,7 +45,7 @@ html, body, #app {
   font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB',
     'Microsoft YaHei', Arial, sans-serif;
   font-size: 14px;
-  color: #4a3a5c;
+  color: var(--elysia-text);
 }
 
 /* 滚动条 */
@@ -46,27 +72,56 @@ html, body, #app {
   --el-color-primary-dark-2: #a97cc4;
 }
 
-/* 卡片与表格统一粉紫风 */
+/* 卡片：统一圆角 / 描边 / 阴影 */
 .el-card {
-  border-radius: 14px !important;
+  border-radius: var(--elysia-radius) !important;
   border: 1px solid rgba(233, 166, 196, 0.35) !important;
-  box-shadow: 0 8px 24px rgba(200, 160, 200, 0.16) !important;
+  box-shadow: var(--elysia-shadow) !important;
+  transition: box-shadow 0.25s ease;
+}
+.el-card.is-hover-shadow:hover {
+  box-shadow: var(--elysia-shadow-hover) !important;
 }
 .el-card__header {
   background: linear-gradient(90deg, rgba(247, 200, 224, 0.35), rgba(217, 194, 236, 0.25)) !important;
   border-bottom: 1px solid rgba(233, 166, 196, 0.3) !important;
-  border-radius: 14px 14px 0 0 !important;
+  border-radius: var(--elysia-radius) var(--elysia-radius) 0 0 !important;
   color: var(--elysia-deep) !important;
   font-weight: 600;
+}
+
+/* 表格：表头统一粉紫，行 hover 淡粉 */
+.el-table {
+  border-radius: var(--elysia-radius-sm);
+  overflow: hidden;
 }
 .el-table th.el-table__cell {
   background: rgba(217, 194, 236, 0.28) !important;
   color: var(--elysia-deep) !important;
 }
+.el-table__body tr:hover > td.el-table__cell {
+  background: rgba(247, 200, 224, 0.28) !important;
+}
+
+/* 主按钮：粉紫渐变，hover 微抬 */
 .el-button--primary {
   background: linear-gradient(135deg, #e9a6c4 0%, #b892d0 100%) !important;
   border: none !important;
 }
 .el-button--primary:hover {
-  opacity: 0.9;
+  opacity: 0.92;
+  box-shadow: 0 6px 16px rgba(184, 146, 208, 0.4);
 }
+
+/* 链接文字：蓝瞳点缀色（少而精） */
+.el-button.is-link.el-button--primary { color: var(--elysia-sky-deep) !important; }
+
+/* 页面级标题 */
+.page-title {
+  font-size: var(--elysia-fs-title);
+  color: var(--elysia-deep);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* 统一空状态插画（见 ElysiaEmpty.vue） */

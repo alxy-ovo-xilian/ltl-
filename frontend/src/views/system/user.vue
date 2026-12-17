@@ -41,9 +41,10 @@
             <el-button link type="danger" size="small">禁用</el-button>
           </template>
         </el-table-column>
+        <template #empty><ElysiaEmpty text="暂无用户数据~" /></template>
       </el-table>
 
-      <el-empty v-if="!loading && list.length === 0" description="暂无用户数据" />
+      
 
       <el-pagination
         v-model:current-page="query.pageNum"
@@ -63,6 +64,7 @@
 import { ref, reactive, onMounted } from 'vue'
 import { Search } from '@element-plus/icons-vue'
 import { pageUsers } from '@/api/auth'
+import ElysiaEmpty from '@/components/ElysiaEmpty.vue'
 
 const loading = ref(false)
 const list = ref([])
