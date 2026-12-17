@@ -55,6 +55,8 @@ public enum ErrorCode {
     PAY_AMOUNT_MISMATCH(6002, "回调金额不一致"),
     REFUND_EXCEED(6003, "退款金额超过实收"),
     DUPLICATE_CALLBACK(6004, "重复回调"),
+    FEE_ITEM_NOT_FOUND(6005, "收费项目不存在"),
+    FEE_STANDARD_NOT_FOUND(6006, "收费标准不存在"),
 
     // 积分 7000-7999
     RULE_NOT_FOUND(7001, "积分规则不存在"),

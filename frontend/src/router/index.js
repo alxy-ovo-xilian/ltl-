@@ -44,6 +44,36 @@ const routes = [
         meta: { title: '活动详情' }
       },
       {
+        path: 'checkin',
+        name: 'Checkin',
+        component: () => import('@/views/checkin/index.vue'),
+        meta: { title: '签到管理' }
+      },
+      {
+        path: 'fee',
+        name: 'Fee',
+        component: () => import('@/views/fee/index.vue'),
+        meta: { title: '费用管理' }
+      },
+      {
+        path: 'point',
+        name: 'Point',
+        component: () => import('@/views/point/index.vue'),
+        meta: { title: '积分激励' }
+      },
+      {
+        path: 'content',
+        name: 'Content',
+        component: () => import('@/views/content/index.vue'),
+        meta: { title: '相册公告' }
+      },
+      {
+        path: 'stats',
+        name: 'Stats',
+        component: () => import('@/views/stats/index.vue'),
+        meta: { title: '出勤统计' }
+      },
+      {
         path: 'system/user',
         name: 'SystemUser',
         component: () => import('@/views/system/user.vue'),

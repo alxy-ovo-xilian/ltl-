@@ -15,6 +15,7 @@ import com.ltl.runclub.module.activity.mapper.ActivitySignupMapper;
 import com.ltl.runclub.module.activity.mapper.ActivityWaitlistMapper;
 import com.ltl.runclub.module.club.entity.ClubMember;
 import com.ltl.runclub.module.club.mapper.ClubMemberMapper;
+import com.ltl.runclub.module.point.service.PointService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DuplicateKeyException;
@@ -40,6 +41,7 @@ public class SignupService {
     private final ActivityWaitlistMapper waitlistMapper;
     private final ActivityService activityService;
     private final ClubMemberMapper clubMemberMapper;
+    private final PointService pointService;
 
     /**
      * 报名：返回 signupId；名额满则抛 QUOTA_FULL 并自动加入候补
@@ -119,6 +121,12 @@ public class SignupService {
         } catch (DuplicateKeyException e) {
             // 唯一索引拦截重复（并发下同一用户重复提交）
             throw new BusinessException(ErrorCode.DUPLICATE_SIGNUP);
+        }
+        // 报名成功发积分（弱一致：失败不阻塞、不回滚报名主流程）
+        try {
+            pointService.award(activity.getClubId(), userId, "SIGNUP", signup.getId(), 2);
+        } catch (Exception e) {
+            log.warn("报名成功发积分失败(不影响报名): activity={}, user={}", activityId, userId, e);
         }
         return signup.getId();
     }

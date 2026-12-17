@@ -31,6 +31,26 @@
           <el-icon><Calendar /></el-icon>
           <template #title>活动管理</template>
         </el-menu-item>
+        <el-menu-item index="/checkin">
+          <el-icon><Position /></el-icon>
+          <template #title>签到管理</template>
+        </el-menu-item>
+        <el-menu-item index="/fee">
+          <el-icon><Money /></el-icon>
+          <template #title>费用管理</template>
+        </el-menu-item>
+        <el-menu-item index="/point">
+          <el-icon><Trophy /></el-icon>
+          <template #title>积分激励</template>
+        </el-menu-item>
+        <el-menu-item index="/content">
+          <el-icon><Picture /></el-icon>
+          <template #title>相册公告</template>
+        </el-menu-item>
+        <el-menu-item index="/stats">
+          <el-icon><DataAnalysis /></el-icon>
+          <template #title>出勤统计</template>
+        </el-menu-item>
         <el-menu-item v-if="userStore.hasRole('ADMIN')" index="/system/user">
           <el-icon><User /></el-icon>
           <template #title>用户管理</template>

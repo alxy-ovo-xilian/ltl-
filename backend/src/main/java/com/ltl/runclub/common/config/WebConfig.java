@@ -26,7 +26,6 @@ public class WebConfig implements WebMvcConfigurer {
                         "/api/v1/auth/password/reset",
                         "/api/v1/health",
                         "/api/v1/pay/notify/**",
-                        "/api/v1/checkin",           // 扫码签到由业务层自行校验令牌（手机端公开访问）
                         "/doc.html", "/webjars/**", "/v3/api-docs/**", "/swagger-ui/**"
                 );
     }
