@@ -35,8 +35,8 @@
       <template #header>系统信息</template>
       <el-descriptions :column="2" border>
         <el-descriptions-item label="系统名称">路跑社群活动组织与签到管理系统</el-descriptions-item>
-        <el-descriptions-item label="当前版本">v1.0.0（工程底座）</el-descriptions-item>
-        <el-descriptions-item label="技术栈">Spring Boot 3.2 + Vue 3 + MySQL 8</el-descriptions-item>
+        <el-descriptions-item label="当前版本">v1.0.0（中期版）</el-descriptions-item>
+        <el-descriptions-item label="技术栈">Spring Boot 3.5 + Vue 3.5 + MySQL 9.x</el-descriptions-item>
         <el-descriptions-item label="后端状态">
           <el-tag type="success">运行中</el-tag>
         </el-descriptions-item>
