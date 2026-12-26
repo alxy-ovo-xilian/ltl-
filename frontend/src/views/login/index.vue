@@ -17,13 +17,13 @@
         </div>
         <el-form ref="formRef" :model="form" :rules="rules" class="login-form" @keyup.enter="handleLogin">
           <el-form-item prop="username">
-            <el-input v-model="form.username" placeholder="请输入用户名" size="large" :prefix-icon="User" clearable />
+        <el-input v-model="form.username" placeholder="请输入用户名" size="large" :prefix-icon="User" clearable aria-label="用户名" autocomplete="username" />
           </el-form-item>
           <el-form-item prop="credential">
-            <el-input v-model="form.credential" type="credential" placeholder="请输入密码" size="large" :prefix-icon="Lock" show-credential clearable />
+            <el-input v-model="form.credential" type="password" placeholder="请输入密码" size="large" :prefix-icon="Lock" show-password clearable aria-label="密码" autocomplete="current-password" />
           </el-form-item>
           <el-form-item>
-            <el-button type="primary" size="large" :loading="loading" class="login-btn" @click="handleLogin">
+          <el-button type="primary" size="large" :loading="loading" class="login-btn" aria-label="登录" @click="handleLogin">
               登 录
             </el-button>
           </el-form-item>
@@ -88,11 +88,14 @@ async function handleLogin() {
 /* ===== 爱莉希雅主题：往世乐土大厅 + 樱花粉紫 ===== */
 .login-container {
   position: relative;
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 24px;
   background: #f6e9f3;
 }
 /* 往世乐土大厅背景图（覆盖整屏，略微放大避免留白） */
@@ -150,7 +153,11 @@ async function handleLogin() {
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: 40px;
+  justify-content: center;
+  gap: 48px;
+  width: 100%;
+  max-width: 1120px;
+  margin: auto;
 }
 
 /* 爱莉希雅主视觉（登录卡片右侧） */
@@ -162,65 +169,78 @@ async function handleLogin() {
   .elysia-char {
     width: 300px;
     height: auto;
-    filter: drop-shadow(0 18px 30px rgba(150, 90, 150, 0.35));
+    filter: drop-shadow(0 16px 28px rgba(110, 74, 130, 0.24));
   }
   .elysia-quote {
     margin-top: 4px;
     font-size: 14px;
-    color: #7d5b93;
+    color: var(--elysia-deep);
     font-style: italic;
-    text-shadow: 0 1px 6px rgba(255, 255, 255, 0.85);
+    text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
   }
 }
 
 .login-box {
-  width: 420px;
-  padding: 42px 40px 30px;
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 20px;
-  box-shadow: 0 18px 50px rgba(180, 120, 170, 0.28), 0 0 0 1px rgba(233, 166, 196, 0.35) inset;
+  width: min(420px, 100%);
+  flex: none;
+  padding: 40px 38px 28px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 22px;
+  box-shadow: 0 18px 50px rgba(110, 74, 130, 0.18), 0 0 0 1px rgba(234, 220, 234, 0.55) inset;
 }
 .login-header {
   text-align: center;
-  margin-bottom: 28px;
+  margin-bottom: 26px;
   .deco-star {
     font-size: 22px;
-    color: #d98cb7;
+    color: var(--elysia-primary);
     margin-bottom: 6px;
-    text-shadow: 0 0 12px rgba(233, 166, 196, 0.9);
+    text-shadow: 0 0 12px rgba(213, 140, 182, 0.55);
   }
-  h2 { font-size: 21px; color: #6e4e8e; margin-bottom: 8px; letter-spacing: 0.5px; }
-  p { font-size: 12px; color: #a98bbd; letter-spacing: 1px; }
+  h2 { font-size: 21px; color: var(--elysia-deep); margin-bottom: 8px; letter-spacing: 0.4px; font-weight: 700; }
+  p { font-size: 12px; color: var(--elysia-text-mute); letter-spacing: 0.8px; }
   .deco-line {
     width: 70px; height: 3px; margin: 16px auto 0;
-    background: linear-gradient(90deg, #f7c8e0, #c9b0e8);
+    background: linear-gradient(90deg, #e6b9d2, #c8b2e2);
     border-radius: 3px;
   }
 }
 .login-btn {
   width: 100%;
-  background: linear-gradient(135deg, #e9a6c4 0%, #b892d0 100%) !important;
+  background: var(--elysia-primary) !important;
   border: none !important;
   letter-spacing: 4px;
   font-weight: 600;
-  box-shadow: 0 8px 20px rgba(184, 146, 208, 0.45);
+  box-shadow: 0 8px 20px rgba(163, 86, 138, 0.26);
   transition: transform 0.2s, box-shadow 0.2s;
 }
 .login-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 10px 26px rgba(184, 146, 208, 0.6);
+  background: var(--elysia-primary-hover) !important;
+  box-shadow: 0 10px 24px rgba(163, 86, 138, 0.34);
 }
 .login-tip {
   margin-top: 14px;
   font-size: 12px;
-  color: #a98bbd;
+  color: var(--elysia-text-sub);
   text-align: center;
+  line-height: 1.6;
 }
 
+@media (max-width: 1020px) {
+  .login-wrap { gap: 26px; }
+  .elysia-stage .elysia-char { width: 248px; }
+}
 /* 窄屏时收起角色主视觉，保证登录框显示完整 */
 @media (max-width: 900px) {
   .elysia-stage { display: none; }
+  .login-container { padding: 20px; }
+  .login-box { padding: 34px 26px 24px; }
+}
+@media (max-width: 380px) {
+  .login-box { padding: 28px 18px 20px; }
+  .login-header h2 { font-size: 19px; }
 }
 </style>

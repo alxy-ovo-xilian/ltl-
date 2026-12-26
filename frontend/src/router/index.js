@@ -17,67 +17,67 @@ const routes = [
         path: 'dashboard',
         name: 'Dashboard',
         component: () => import('@/views/dashboard/index.vue'),
-        meta: { title: '首页' }
+        meta: { title: '首页', group: '工作台' }
       },
       {
         path: 'club',
         name: 'ClubList',
         component: () => import('@/views/club/index.vue'),
-        meta: { title: '跑团广场' }
+        meta: { title: '跑团广场', group: '社群运营' }
       },
       {
         path: 'club/detail/:id',
         name: 'ClubDetail',
         component: () => import('@/views/club/detail.vue'),
-        meta: { title: '跑团详情' }
+        meta: { title: '跑团详情', group: '跑团广场', parent: '/club' }
       },
       {
         path: 'activity',
         name: 'ActivityList',
         component: () => import('@/views/activity/index.vue'),
-        meta: { title: '活动管理' }
+        meta: { title: '活动管理', group: '社群运营' }
       },
       {
         path: 'activity/detail/:id',
         name: 'ActivityDetail',
         component: () => import('@/views/activity/detail.vue'),
-        meta: { title: '活动详情' }
+        meta: { title: '活动详情', group: '活动管理', parent: '/activity' }
       },
       {
         path: 'checkin',
         name: 'Checkin',
         component: () => import('@/views/checkin/index.vue'),
-        meta: { title: '签到管理' }
+        meta: { title: '签到管理', group: '社群运营' }
       },
       {
         path: 'fee',
         name: 'Fee',
         component: () => import('@/views/fee/index.vue'),
-        meta: { title: '费用管理' }
+        meta: { title: '费用管理', group: '运营管理' }
       },
       {
         path: 'point',
         name: 'Point',
         component: () => import('@/views/point/index.vue'),
-        meta: { title: '积分激励' }
+        meta: { title: '积分激励', group: '运营管理' }
       },
       {
         path: 'content',
         name: 'Content',
         component: () => import('@/views/content/index.vue'),
-        meta: { title: '相册公告' }
+        meta: { title: '相册公告', group: '运营管理' }
       },
       {
         path: 'stats',
         name: 'Stats',
         component: () => import('@/views/stats/index.vue'),
-        meta: { title: '出勤统计' }
+        meta: { title: '出勤统计', group: '运营管理' }
       },
       {
         path: 'system/user',
         name: 'SystemUser',
         component: () => import('@/views/system/user.vue'),
-        meta: { title: '用户管理', roles: ['ADMIN'] }
+        meta: { title: '用户管理', group: '系统管理', roles: ['ADMIN'] }
       }
     ]
   },

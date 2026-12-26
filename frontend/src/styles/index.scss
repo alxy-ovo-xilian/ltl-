@@ -1,137 +1,544 @@
-/* ===== 爱莉希雅主题 · 全局样式（含设计令牌） ===== */
+/* =============================================================
+   鐖辫帀甯岄泤涓婚 路 鍏ㄧ郴缁熺粺涓€璁捐瑙勮寖
+   浣庨ケ鍜岀矇绱?+ 娓呯埥鐣欑櫧锛涘搧鐗岃鑹插彧鍋氶櫔浼达紝涓嶅共鎵颁俊鎭笌鎿嶄綔銆?   ============================================================= */
 :root {
-  /* ---- 色板：粉紫色（既有） ---- */
-  --elysia-pink: #f7c8e0;
-  --elysia-rose: #e9a6c4;
-  --elysia-violet: #b892d0;
-  --elysia-deep: #6e4e8e;
-  --elysia-lilac: #d9c2ec;
-  --elysia-bg: #faf1f8;
-  /* ---- 色板：角色“蓝瞳”点缀（角色设定：粉发、蓝瞳） ---- */
-  --elysia-sky: #8fb9e6;
-  --elysia-sky-deep: #5e8cc0;
-  /* ---- 文字 / 中性 ---- */
-  --elysia-text: #4a3a5c;
-  --elysia-text-sub: #8f7fa5;
-  --elysia-text-mute: #a98bbd;
+  /* ---- 鍝佺墝鑹?---- */
+  --elysia-primary: #a3568a;
+  --elysia-primary-hover: #8f4677;
+  --elysia-primary-active: #7f3c69;
+  --elysia-primary-soft: #f3e3ec;
+  --elysia-primary-softer: #faf3f8;
+  --elysia-rose: #d58cb6;
+  --elysia-lilac: #bda3d8;
+  --elysia-deep: #52385f;
+  --elysia-pink: #f3d3e4;
+  --elysia-sky: #6e8fb8;
 
-  /* ---- 圆角 ---- */
+  /* ---- 璇箟鑹?---- */
+  --elysia-success: #4d8762;
+  --elysia-warning: #aa742c;
+  --elysia-danger: #b95163;
+  --elysia-info: #7b8194;
+
+  /* ---- 涓€ц壊 ---- */
+  --elysia-bg: #f7f3f9;
+  --elysia-surface: #ffffff;
+  --elysia-surface-soft: #fbf8fc;
+  --elysia-border: #eadcea;
+  --elysia-border-soft: #f2e8f1;
+  --elysia-text: #453750;
+  --elysia-text-sub: #776881;
+  --elysia-text-mute: #988ba2;
+
+  /* ---- 鍦嗚 ---- */
   --elysia-radius-sm: 8px;
-  --elysia-radius: 14px;
-  --elysia-radius-lg: 20px;
+  --elysia-radius: 12px;
+  --elysia-radius-lg: 18px;
+  --elysia-radius-xl: 22px;
 
-  /* ---- 阴影 ---- */
-  --elysia-shadow: 0 8px 24px rgba(200, 160, 200, 0.16);
-  --elysia-shadow-hover: 0 12px 30px rgba(184, 146, 208, 0.28);
+  /* ---- 闃村奖 ---- */
+  --elysia-shadow: 0 8px 28px rgba(105, 72, 120, 0.07);
+  --elysia-shadow-hover: 0 14px 34px rgba(105, 72, 120, 0.12);
+  --elysia-shadow-soft: 0 2px 10px rgba(105, 72, 120, 0.05);
 
-  /* ---- 间距 ---- */
+  /* ---- 闂磋窛 / 瀛楀彿 ---- */
   --elysia-gap: 16px;
   --elysia-gap-sm: 8px;
-
-  /* ---- 字号 ---- */
-  --elysia-fs-title: 20px;
+  --elysia-gap-lg: 24px;
+  --elysia-fs-title: 24px;
+  --elysia-fs-section: 16px;
   --elysia-fs-normal: 14px;
   --elysia-fs-small: 12px;
+  --elysia-page-max: 1440px;
+
+  /* ---- Element Plus 涓婚鍙橀噺 ---- */
+  --el-color-primary: var(--elysia-primary);
+  --el-color-primary-light-3: #b979a3;
+  --el-color-primary-light-5: #cc9dbb;
+  --el-color-primary-light-7: #e2c5d8;
+  --el-color-primary-light-8: #eee0e9;
+  --el-color-primary-light-9: #f9f2f7;
+  --el-color-primary-dark-2: var(--elysia-primary-hover);
+
+  --el-color-success: var(--elysia-success);
+  --el-color-success-light-3: #6e9f80;
+  --el-color-success-light-5: #8fb8a0;
+  --el-color-success-light-7: #bcd5c5;
+  --el-color-success-light-8: #d6e5dc;
+  --el-color-success-light-9: #edf5f0;
+
+  --el-color-warning: var(--elysia-warning);
+  --el-color-warning-light-3: #bd8d56;
+  --el-color-warning-light-5: #d1ad85;
+  --el-color-warning-light-7: #e4ccb6;
+  --el-color-warning-light-8: #eeddd0;
+  --el-color-warning-light-9: #f8f3ed;
+
+  --el-color-danger: var(--elysia-danger);
+  --el-color-danger-light-3: #c8707e;
+  --el-color-danger-light-5: #d797a1;
+  --el-color-danger-light-7: #e8c1c8;
+  --el-color-danger-light-9: #faf1f3;
+  --el-color-error: var(--elysia-danger);
+
+  --el-color-info: var(--elysia-info);
+  --el-text-color-primary: var(--elysia-text);
+  --el-text-color-regular: #5d4d68;
+  --el-text-color-secondary: var(--elysia-text-sub);
+  --el-text-color-placeholder: #a99db1;
+  --el-border-color: #e4d7e8;
+  --el-border-color-light: #eee4ef;
+  --el-border-color-lighter: #f3ebf3;
+  --el-fill-color-light: #faf6fb;
+  --el-fill-color-lighter: #fcf9fd;
+  --el-bg-color: #ffffff;
+  --el-bg-color-page: var(--elysia-bg);
+  --el-border-radius-base: 10px;
+  --el-border-radius-small: 8px;
+  --el-font-size-base: 14px;
+  --el-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html, body, #app {
-  height: 100%;
-  font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB',
-    'Microsoft YaHei', Arial, sans-serif;
-  font-size: 14px;
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body, #app { height: 100%; }
+body {
+  font-family: var(--el-font-family);
+  font-size: var(--elysia-fs-normal);
   color: var(--elysia-text);
+  background: var(--elysia-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button, input, textarea, select { font: inherit; }
+img { max-width: 100%; }
+a { color: var(--elysia-primary); text-decoration: none; }
+
+/* 娓呮櫚鐨勯敭鐩樼劍鐐?*/
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--elysia-primary);
+  outline-offset: 2px;
+}
+.el-button:focus-visible {
+  outline: 2px solid var(--elysia-primary);
+  outline-offset: 2px;
 }
 
-/* 滚动条 */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
+/* 婊氬姩鏉?*/
+::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #e9a6c4, #b892d0);
-  border-radius: 4px;
+  background: #dcc8dc;
+  border-radius: 999px;
 }
-::-webkit-scrollbar-track {
-  background: #f7edf5;
-}
+::-webkit-scrollbar-thumb:hover { background: #c9aecf; }
+::-webkit-scrollbar-track { background: transparent; }
 
-/* ===== Element Plus 主题色覆盖 ===== */
-:root {
-  --el-color-primary: #b892d0;
-  --el-color-primary-light-3: #c9a7dd;
-  --el-color-primary-light-5: #d9c2ec;
-  --el-color-primary-light-7: #eadcf3;
-  --el-color-primary-light-8: #f2e9f8;
-  --el-color-primary-light-9: #faf4fc;
-  --el-color-primary-dark-2: #a97cc4;
+/* ===== 閫氱敤椤甸潰楠ㄦ灦 ===== */
+.page-shell {
+  width: 100%;
+  max-width: var(--elysia-page-max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--elysia-gap);
+  min-width: 0;
 }
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 2px 2px 0;
+}
+.page-header__main { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+.page-header__title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.page-title {
+  font-size: var(--elysia-fs-title);
+  line-height: 1.3;
+  color: var(--elysia-deep);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.page-desc {
+  margin-top: 4px;
+  color: var(--elysia-text-sub);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.page-header__actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.page-back { padding: 0; height: auto; margin-top: 6px; }
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.toolbar__left, .toolbar__right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.toolbar__right { margin-left: auto; }
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--elysia-fs-section);
+  font-weight: 650;
+  color: var(--elysia-deep);
+}
+.section-sub { margin-top: 3px; font-size: 12px; color: var(--elysia-text-mute); }
+.muted { color: var(--elysia-text-sub); }
+.text-mute { color: var(--elysia-text-mute); }
+.positive { color: var(--elysia-success); }
+.negative { color: var(--elysia-danger); }
+.money {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.nowrap { white-space: nowrap; }
+.cell-sub { font-size: 12px; color: var(--elysia-text-mute); margin-top: 2px; line-height: 1.4; }
+.pagination-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+  overflow-x: auto;
+}
+.soft-panel {
+  border: 1px solid var(--elysia-border-soft);
+  background: var(--elysia-surface-soft);
+  border-radius: var(--elysia-radius);
+  padding: 14px 16px;
+}
+.helper-text { font-size: 12px; color: var(--elysia-text-mute); line-height: 1.6; }
 
-/* 卡片：统一圆角 / 描边 / 阴影 */
+/* ===== 鍗＄墖 ===== */
 .el-card {
-  border-radius: var(--elysia-radius) !important;
-  border: 1px solid rgba(233, 166, 196, 0.35) !important;
-  box-shadow: var(--elysia-shadow) !important;
-  transition: box-shadow 0.25s ease;
+  border-radius: var(--elysia-radius-lg) !important;
+  border: 1px solid var(--elysia-border) !important;
+  box-shadow: var(--elysia-shadow-soft) !important;
+  background: var(--elysia-surface) !important;
+  overflow: hidden;
+  transition: box-shadow 0.24s ease, border-color 0.24s ease;
 }
-.el-card.is-hover-shadow:hover {
-  box-shadow: var(--elysia-shadow-hover) !important;
-}
+.el-card.is-hover-shadow:hover,
+.el-card.is-always-shadow { box-shadow: var(--elysia-shadow) !important; }
 .el-card__header {
-  background: linear-gradient(90deg, rgba(247, 200, 224, 0.35), rgba(217, 194, 236, 0.25)) !important;
-  border-bottom: 1px solid rgba(233, 166, 196, 0.3) !important;
-  border-radius: var(--elysia-radius) var(--elysia-radius) 0 0 !important;
+  padding: 16px 20px !important;
+  background: transparent !important;
+  border-bottom: 1px solid var(--elysia-border-soft) !important;
   color: var(--elysia-deep) !important;
   font-weight: 600;
 }
+.el-card__body { padding: 20px; }
 
-/* 表格：表头统一粉紫，行 hover 淡粉 */
-.el-table {
-  border-radius: var(--elysia-radius-sm);
-  overflow: hidden;
+/* ===== 鎸夐挳 ===== */
+.el-button {
+  border-radius: 10px;
+  font-weight: 500;
+  min-height: 36px;
+  padding: 8px 15px;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
-.el-table th.el-table__cell {
-  background: rgba(217, 194, 236, 0.28) !important;
-  color: var(--elysia-deep) !important;
-}
-.el-table__body tr:hover > td.el-table__cell {
-  background: rgba(247, 200, 224, 0.28) !important;
-}
-
-/* 主按钮：粉紫渐变，hover 微抬 */
+.el-button--small { min-height: 28px; padding: 5px 10px; border-radius: 8px; }
+.el-button--large { min-height: 42px; padding: 10px 18px; border-radius: 12px; }
 .el-button--primary {
-  background: linear-gradient(135deg, #e9a6c4 0%, #b892d0 100%) !important;
-  border: none !important;
+  background: var(--elysia-primary) !important;
+  border-color: var(--elysia-primary) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 12px rgba(163, 86, 138, 0.2);
 }
-.el-button--primary:hover {
-  opacity: 0.92;
-  box-shadow: 0 6px 16px rgba(184, 146, 208, 0.4);
+.el-button--primary:hover,
+.el-button--primary:focus {
+  background: var(--elysia-primary-hover) !important;
+  border-color: var(--elysia-primary-hover) !important;
+  box-shadow: 0 6px 16px rgba(163, 86, 138, 0.26);
 }
-
-/* 链接按钮：保持文字链接样式（不要渐变背景），用蓝瞳点缀色 */
-.el-button.is-link.el-button--primary {
+.el-button--primary:active { background: var(--elysia-primary-active) !important; }
+.el-button--primary.is-disabled,
+.el-button--primary.is-disabled:hover {
+  background: #d9bfd3 !important;
+  border-color: #d9bfd3 !important;
+  box-shadow: none;
+  color: #fff !important;
+}
+.el-button--default {
+  background: #fff;
+  border-color: #e0d3e5;
+  color: var(--elysia-text);
+}
+.el-button--default:hover {
+  color: var(--elysia-primary);
+  border-color: #d4b3ce;
+  background: var(--elysia-primary-softer);
+}
+.el-button.is-link {
+  min-height: 24px;
+  padding: 2px 5px;
   background: transparent !important;
   border: none !important;
-  color: var(--elysia-sky-deep) !important;
   box-shadow: none !important;
-  opacity: 1 !important;
+  border-radius: 6px;
 }
-.el-button.is-link.el-button--primary:hover {
-  background: rgba(143, 185, 230, 0.12) !important;
-  box-shadow: none !important;
+.el-button.is-link.el-button--primary { color: var(--elysia-primary) !important; }
+.el-button.is-link.el-button--primary:hover { background: var(--elysia-primary-softer) !important; }
+.el-button.is-link.el-button--success { color: var(--elysia-success) !important; }
+.el-button.is-link.el-button--warning { color: var(--elysia-warning) !important; }
+.el-button.is-link.el-button--danger { color: var(--elysia-danger) !important; }
+.el-button.is-link.el-button--danger:hover { background: var(--el-color-danger-light-9) !important; }
+.el-button + .el-button { margin-left: 6px; }
+.el-button.is-circle { padding: 8px; }
+
+/* ===== 琛ㄥ崟鎺т欢 ===== */
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner,
+.el-input-number,
+.el-date-editor.el-input__wrapper {
+  border-radius: 10px;
+}
+.el-input__wrapper,
+.el-select__wrapper {
+  box-shadow: 0 0 0 1px #e3d6e8 inset;
+  background: #fff;
+  min-height: 36px;
+}
+.el-input__wrapper:hover,
+.el-select__wrapper:hover { box-shadow: 0 0 0 1px #cfb4d0 inset; }
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused { box-shadow: 0 0 0 1px var(--elysia-primary) inset !important; }
+.el-textarea__inner {
+  box-shadow: 0 0 0 1px #e3d6e8 inset;
+  padding: 9px 12px;
+  line-height: 1.6;
+  resize: vertical;
+}
+.el-textarea__inner:focus { box-shadow: 0 0 0 1px var(--elysia-primary) inset; }
+.el-input-number { width: 100%; }
+.el-form-item { margin-bottom: 20px; }
+.el-form-item__label { color: #594964; font-weight: 500; line-height: 1.5; padding-bottom: 4px; }
+.el-form-item__error { padding-top: 3px; line-height: 1.4; }
+.el-form-item.is-error { margin-bottom: 24px; }
+.el-dialog .el-form-item.is-error { margin-bottom: 26px; }
+.el-form-item.is-error .el-input__wrapper,
+.el-form-item.is-error .el-select__wrapper,
+.el-form-item.is-error .el-textarea__inner { box-shadow: 0 0 0 1px var(--elysia-danger) inset !important; }
+.form-section-title {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--elysia-primary);
+  margin: 4px 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.form-section-title::before {
+  content: '';
+  width: 3px; height: 13px; border-radius: 2px; background: var(--elysia-rose);
+}
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
+.form-grid .span-2 { grid-column: 1 / -1; }
+
+/* ===== 琛ㄦ牸 ===== */
+.el-table {
+  --el-table-header-bg-color: #f7f1f8;
+  --el-table-header-text-color: #5b4568;
+  --el-table-row-hover-bg-color: #fbf5f9;
+  --el-table-border-color: var(--elysia-border-soft);
+  --el-table-text-color: var(--elysia-text);
+  background: transparent;
+  font-size: 13.5px;
+  border-radius: 12px;
+}
+.el-table th.el-table__cell {
+  background: #f7f1f8 !important;
+  color: #5b4568 !important;
+  font-weight: 600;
+  height: 46px;
+  border-bottom: 1px solid #ecdfee !important;
+  padding: 8px 0;
+}
+.el-table td.el-table__cell {
+  border-bottom: 1px solid #f2e9f3 !important;
+  padding: 11px 0;
+  vertical-align: middle;
+}
+.el-table__inner-wrapper::before { display: none; }
+.el-table .cell { line-height: 1.55; word-break: break-word; }
+.el-table__empty-block { min-height: 190px; width: 100% !important; }
+.el-table__empty-text { width: 100%; line-height: normal; }
+.el-table__fixed-right-patch { background: #f7f1f8; }
+.el-table__body-wrapper .el-scrollbar__bar.is-horizontal { opacity: 1; }
+
+/* ===== 鏍囩 ===== */
+.el-tag {
+  border-radius: 999px;
+  font-weight: 500;
+  padding: 0 10px;
+  border-color: transparent;
+}
+.el-tag--small { height: 24px; line-height: 22px; }
+.el-tag--info { background: #f1eef5; color: #71687d; }
+.tag-dot {
+  display: inline-block;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: currentColor; margin-right: 5px; vertical-align: 1px;
+  flex: none;
 }
 
-/* 页面级标题 */
-.page-title {
-  font-size: var(--elysia-fs-title);
-  color: var(--elysia-deep);
-  font-weight: 700;
-  letter-spacing: 0.5px;
+/* ===== 鏍囩椤?===== */
+.el-tabs__header { margin-bottom: 18px; }
+.el-tabs__nav-wrap::after { height: 1px; background: var(--elysia-border-soft); }
+.el-tabs__item {
+  color: #786b83;
+  font-size: 14px;
+  height: 40px;
+  font-weight: 500;
+}
+.el-tabs__item:hover { color: var(--elysia-primary); }
+.el-tabs__item.is-active { color: var(--elysia-primary); font-weight: 650; }
+.el-tabs__active-bar { background: var(--elysia-primary); height: 3px; border-radius: 3px; }
+
+/* ===== 寮圭獥 / 娑堟伅妗?===== */
+.el-dialog {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 24px 70px rgba(74, 48, 88, 0.22);
+  max-width: calc(100vw - 32px);
+}
+.el-dialog__header { padding: 22px 24px 8px; margin: 0; }
+.el-dialog__title { color: var(--elysia-deep); font-weight: 700; font-size: 18px; }
+.el-dialog__headerbtn { top: 18px; right: 18px; }
+.el-dialog__body { padding: 12px 24px 8px; color: var(--elysia-text); }
+.el-dialog__footer { padding: 12px 24px 22px; }
+.el-dialog {
+  display: flex;
+  flex-direction: column;
+  margin-top: 6vh !important;
+  margin-bottom: 6vh !important;
+  max-height: 88vh;
+}
+.el-dialog__header, .el-dialog__footer { flex: none; }
+.el-dialog__body { flex: 1 1 auto; min-height: 0; max-height: none; overflow-y: auto; }
+.el-message-box {
+  border-radius: 18px;
+  border: 1px solid var(--elysia-border);
+  box-shadow: 0 20px 50px rgba(74, 48, 88, 0.2);
+  max-width: calc(100vw - 32px);
+}
+.el-message-box__title { color: var(--elysia-deep); font-weight: 650; }
+.el-message { border-radius: 12px; border: 1px solid var(--elysia-border); box-shadow: var(--elysia-shadow); padding: 11px 16px; }
+.el-dropdown-menu { border-radius: 12px; padding: 6px; }
+.el-dropdown-menu__item { border-radius: 8px; padding: 8px 12px; }
+.el-dropdown-menu__item:not(.is-disabled):hover { background: var(--elysia-primary-softer); color: var(--elysia-primary); }
+.el-dropdown-menu__item.is-disabled { color: var(--elysia-text-mute); cursor: default; }
+.el-popper.is-light { border-radius: 12px; }
+
+/* ===== 鍒嗛〉 ===== */
+.el-pagination {
+  --el-pagination-button-bg-color: transparent;
+  --el-pagination-hover-color: var(--elysia-primary);
+  flex-wrap: wrap;
+  gap: 4px;
+  font-weight: 500;
+}
+.el-pagination .el-pager li { border-radius: 8px; min-width: 30px; }
+.el-pagination .el-pager li.is-active { background: var(--elysia-primary); color: #fff; }
+.el-pagination button { border-radius: 8px; }
+
+/* ===== 鎻忚堪 / 杩涘害 / 鍔犺浇 ===== */
+.el-descriptions__label { color: #66556f !important; font-weight: 500; }
+.el-progress-bar__outer { background: #f1e8f2; }
+.el-progress-bar__inner { background: var(--elysia-primary); }
+.el-loading-mask { background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(1.5px); }
+.el-checkbox__label { color: var(--elysia-text); }
+
+/* ===== 椤甸潰绾у皬缁勪欢 ===== */
+.status-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  border-radius: var(--elysia-radius-lg);
+  border: 1px solid var(--elysia-border);
+  background: var(--elysia-surface);
+  box-shadow: var(--elysia-shadow-soft);
+}
+.status-card__label { font-size: 13px; color: var(--elysia-text-sub); }
+.status-card__value { font-size: 28px; line-height: 1.2; font-weight: 700; color: var(--elysia-deep); font-variant-numeric: tabular-nums; }
+.status-card__value small { font-size: 13px; font-weight: 500; color: var(--elysia-text-mute); margin-left: 4px; }
+.status-card__hint { font-size: 12px; color: var(--elysia-text-mute); }
+
+/* 鏉冮檺 / 涓嶅彲鐢ㄧ姸鎬?*/
+.permission-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  padding: 42px 20px;
+}
+.permission-panel__icon {
+  width: 48px; height: 48px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--elysia-primary-softer); color: var(--elysia-primary);
+  font-size: 24px;
+}
+.permission-panel__title { font-size: 16px; font-weight: 650; color: var(--elysia-deep); }
+.permission-panel__desc { font-size: 13px; color: var(--elysia-text-sub); line-height: 1.7; max-width: 420px; }
+
+/* 閲戦 / 鏁板€煎垪 */
+.amount-col { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.amount-col.is-muted { color: var(--elysia-text-mute); font-weight: 500; }
+.progress-cell { display: flex; flex-direction: column; gap: 5px; min-width: 84px; }
+.progress-cell__text { font-size: 12px; color: var(--elysia-text-sub); font-variant-numeric: tabular-nums; }
+.progress-cell .el-progress-bar__outer { height: 6px !important; }
+
+/* 鎴愬憳/鏍囬灏忓ご鍍?*/
+.avatar-badge {
+  width: 32px; height: 32px; border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--elysia-primary-soft);
+  color: var(--elysia-primary-active);
+  font-size: 13px; font-weight: 650; flex: none;
+  overflow: hidden;
+}
+.avatar-badge img { width: 100%; height: 100%; object-fit: cover; }
+.person-cell { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.person-cell__name { font-weight: 550; color: var(--elysia-text); }
+.person-cell__sub { font-size: 12px; color: var(--elysia-text-mute); }
+
+/* 绌虹姸鎬?*/
+.elysia-empty { text-align: center; }
+
+@media (max-width: 900px) {
+  .el-card__body { padding: 16px; }
+  .el-dialog__body { padding: 10px 18px 6px; }
+  .el-dialog__header { padding: 18px 18px 6px; }
+  .el-dialog__footer { padding: 10px 18px 18px; }
+}
+@media (max-width: 640px) {
+  :root { --elysia-fs-title: 21px; }
+  .page-header { align-items: flex-start; }
+  .page-header__actions { width: 100%; }
+  .form-grid { grid-template-columns: 1fr; }
+  .toolbar__right { margin-left: 0; width: 100%; }
+  .el-message { max-width: calc(100vw - 24px); }
+  /* 绐勫睆锛氳〃鏍煎厑璁告í鍚戞粴鍔紝鍙栨秷鍥哄畾鍒楀惛闄勶紝閬垮厤閬尅鍏朵粬鍒?*/
+  .el-table .el-table__cell.el-table-fixed-column--right,
+  .el-table .el-table__cell.el-table-fixed-column--left {
+    position: static !important;
+    box-shadow: none !important;
+    background: inherit !important;
+  }
+  .el-table .el-table-fixed-column--right::before { display: none !important; }
+  .el-table .el-table__cell { white-space: nowrap; }
+  .el-table .cell { white-space: normal; }
+  .el-table__inner-wrapper { overflow-x: auto; }
 }
 
-/* 统一空状态插画（见 ElysiaEmpty.vue） */
+/* 灏婇噸鍑忓急鍔ㄦ晥鍋忓ソ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { login as loginApi, getProfile } from '@/api/auth'
 
 export const useUserStore = defineStore('user', () => {
@@ -7,6 +7,12 @@ export const useUserStore = defineStore('user', () => {
   const userInfo = ref(JSON.parse(localStorage.getItem('userInfo') || 'null'))
   const roles = ref(JSON.parse(localStorage.getItem('roles') || '[]'))
   const currentClubId = ref(localStorage.getItem('currentClubId') || null)
+  const clubVersion = ref(0)
+
+  const isAdmin = computed(() => roles.value.includes('ADMIN'))
+  const isManager = computed(() =>
+    roles.value.some((r) => ['ADMIN', 'CAPTAIN', 'CLUB_ADMIN'].includes(r))
+  )
 
   function setLogin(loginData) {
     token.value = loginData.token
@@ -19,8 +25,9 @@ export const useUserStore = defineStore('user', () => {
 
   function setCurrentClub(clubId) {
     currentClubId.value = clubId
-    if (clubId) localStorage.setItem('currentClubId', clubId)
+    if (clubId) localStorage.setItem('currentClubId', String(clubId))
     else localStorage.removeItem('currentClubId')
+    clubVersion.value += 1
   }
 
   async function login(form) {
@@ -44,11 +51,15 @@ export const useUserStore = defineStore('user', () => {
     localStorage.removeItem('userInfo')
     localStorage.removeItem('roles')
     localStorage.removeItem('currentClubId')
+    clubVersion.value += 1
   }
 
   function hasRole(role) {
     return roles.value.includes(role)
   }
 
-  return { token, userInfo, roles, currentClubId, setLogin, setCurrentClub, login, fetchProfile, logout, hasRole }
+  return {
+    token, userInfo, roles, currentClubId, clubVersion, isAdmin, isManager,
+    setLogin, setCurrentClub, login, fetchProfile, logout, hasRole
+  }
 })

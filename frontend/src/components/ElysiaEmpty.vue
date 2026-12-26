@@ -1,6 +1,8 @@
 <template>
-  <div class="elysia-empty">
-    <img class="elysia-empty__img" :src="emojiSrc" alt="爱莉希雅" />
+  <div class="elysia-empty" :class="{ 'is-compact': compact }">
+    <div class="elysia-empty__halo">
+      <img class="elysia-empty__img" :src="emojiSrc" alt="爱莉希雅" />
+    </div>
     <p class="elysia-empty__text">{{ text }}</p>
     <p v-if="hint" class="elysia-empty__hint">{{ hint }}</p>
   </div>
@@ -16,7 +18,8 @@ const props = defineProps({
   text: { type: String, default: '这里空空的，还没有内容~' },
   hint: { type: String, default: '' },
   /** closed | neutral | tea */
-  mood: { type: String, default: 'closed' }
+  mood: { type: String, default: 'closed' },
+  compact: { type: Boolean, default: false }
 })
 
 const emojiSrc = computed(() => {
@@ -31,22 +34,45 @@ const emojiSrc = computed(() => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 28px 0 20px;
-  .elysia-empty__img {
-    width: 118px;
-    height: auto;
-    opacity: 0.92;
-    filter: drop-shadow(0 8px 18px rgba(200, 150, 200, 0.28));
-  }
-  .elysia-empty__text {
-    margin-top: 8px;
-    font-size: 13px;
-    color: #a98bbd;
-  }
-  .elysia-empty__hint {
-    margin-top: 4px;
-    font-size: 12px;
-    color: #c4b0d4;
-  }
+  padding: 22px 12px 18px;
+  text-align: center;
 }
+.elysia-empty__halo {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 40%, #fff 0%, #faf1f7 55%, #f2e5f1 100%);
+  border: 1px solid #f0e0ed;
+  margin-bottom: 10px;
+}
+.elysia-empty__img {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  opacity: 0.95;
+  filter: drop-shadow(0 5px 10px rgba(160, 110, 160, 0.18));
+}
+.elysia-empty__text {
+  font-size: 13px;
+  color: var(--elysia-text-sub);
+  line-height: 1.6;
+}
+.elysia-empty__hint {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--elysia-text-mute);
+  line-height: 1.6;
+}
+.elysia-empty.is-compact {
+  padding: 8px 8px;
+}
+.elysia-empty.is-compact .elysia-empty__halo {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 8px;
+}
+.elysia-empty.is-compact .elysia-empty__img { width: 52px; height: 52px; }
 </style>

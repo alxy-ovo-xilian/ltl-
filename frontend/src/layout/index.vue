@@ -1,106 +1,108 @@
 <template>
-  <div class="layout-container">
-    <!-- 背景：柔光渐变 + 小光斑 -->
-    <div class="bg-glow bg-glow-1"></div>
-    <div class="bg-glow bg-glow-2"></div>
+  <div class="layout-container" :class="{ 'is-mobile': isMobile }">
+    <!-- 背景柔光：低饱和粉紫 -->
+    <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
 
-    <!-- 浮岛式侧边栏（悬浮圆角 + 毛玻璃） -->
-    <aside class="sidebar" :class="{ 'is-collapse': isCollapse }">
-      <div class="logo">
+    <div v-if="isMobile && mobileOpen" class="sidebar-mask" @click="mobileOpen = false"></div>
+
+    <aside class="sidebar" :class="{ 'is-collapse': sideCollapsed, 'is-mobile-open': mobileOpen }" aria-label="侧边导航">
+      <button type="button" class="logo" aria-label="返回首页" @click="goHome">
         <img class="logo-mark" :src="elysiaMark" alt="爱莉希雅" />
-        <span v-show="!isCollapse" class="logo-text">路跑社群管理</span>
-      </div>
-      <el-menu
-        :default-active="activeMenu"
-        :collapse="isCollapse"
-        :collapse-transition="false"
-        background-color="transparent"
-        text-color="#7d5b93"
-        active-text-color="#6e4e8e"
-        router
-      >
-        <el-menu-item index="/dashboard">
-          <el-icon><HomeFilled /></el-icon>
-          <template #title>首页</template>
-        </el-menu-item>
-        <el-menu-item index="/club">
-          <el-icon><Flag /></el-icon>
-          <template #title>跑团广场</template>
-        </el-menu-item>
-        <el-menu-item index="/activity">
-          <el-icon><Calendar /></el-icon>
-          <template #title>活动管理</template>
-        </el-menu-item>
-        <el-menu-item index="/checkin">
-          <el-icon><Position /></el-icon>
-          <template #title>签到管理</template>
-        </el-menu-item>
-        <el-menu-item index="/fee">
-          <el-icon><Money /></el-icon>
-          <template #title>费用管理</template>
-        </el-menu-item>
-        <el-menu-item index="/point">
-          <el-icon><Trophy /></el-icon>
-          <template #title>积分激励</template>
-        </el-menu-item>
-        <el-menu-item index="/content">
-          <el-icon><Picture /></el-icon>
-          <template #title>相册公告</template>
-        </el-menu-item>
-        <el-menu-item index="/stats">
-          <el-icon><DataAnalysis /></el-icon>
-          <template #title>出勤统计</template>
-        </el-menu-item>
-        <el-menu-item v-if="userStore.hasRole('ADMIN')" index="/system/user">
-          <el-icon><User /></el-icon>
-          <template #title>用户管理</template>
-        </el-menu-item>
-      </el-menu>
+        <span v-show="!sideCollapsed" class="logo-copy">
+          <span class="logo-text">路跑社群管理</span>
+          <span class="logo-sub">Run Club Console</span>
+        </span>
+      </button>
 
-      <!-- 侧栏底部：角色小语 + 折叠按钮 -->
+      <div class="side-nav">
+        <nav v-for="group in navGroups" :key="group.label" class="nav-group" :aria-label="group.label">
+          <p v-show="!sideCollapsed" class="nav-group__label">{{ group.label }}</p>
+          <el-menu
+            :default-active="activeMenu"
+            :collapse="sideCollapsed"
+            :collapse-transition="false"
+            background-color="transparent"
+            text-color="#6e5a7b"
+            active-text-color="#7f3c69"
+            router
+            @select="onSelect"
+          >
+            <el-menu-item v-for="item in group.items" :key="item.path" :index="item.path">
+              <el-icon><component :is="item.icon" /></el-icon>
+              <template #title>{{ item.title }}</template>
+            </el-menu-item>
+          </el-menu>
+        </nav>
+      </div>
+
       <div class="sidebar-foot">
-        <div v-show="!isCollapse" class="foot-quote">✦ 愿一切美好如约而至</div>
-        <el-icon class="collapse-btn" @click="isCollapse = !isCollapse">
-          <Fold v-if="!isCollapse" /><Expand v-else />
-        </el-icon>
+        <div v-show="!sideCollapsed" class="foot-quote">✦ 愿一切美好如约而至</div>
+        <button
+          v-if="!isMobile"
+          type="button"
+          class="collapse-btn"
+          :title="sideCollapsed ? '展开侧边栏' : '收起侧边栏'"
+          :aria-label="sideCollapsed ? '展开侧边栏' : '收起侧边栏'"
+          @click="isCollapse = !isCollapse"
+        >
+          <el-icon><Expand v-if="sideCollapsed" /><Fold v-else /></el-icon>
+        </button>
+        <button v-if="isMobile" type="button" class="collapse-btn mobile-close" aria-label="关闭导航" @click="mobileOpen = false">
+          <el-icon><Close /></el-icon>
+        </button>
       </div>
     </aside>
 
-    <!-- 右侧主区 -->
     <div class="main-wrap">
-      <!-- 玻璃顶栏 -->
       <header class="topbar">
-        <div class="left">
+        <div class="topbar__left">
+          <button v-if="isMobile" type="button" class="icon-btn" aria-label="打开导航菜单" @click="mobileOpen = true">
+            <el-icon><Expand /></el-icon>
+          </button>
           <el-breadcrumb separator="/">
-            <el-breadcrumb-item :to="{ path: '/dashboard' }">首页</el-breadcrumb-item>
-            <el-breadcrumb-item v-if="route.meta.title">{{ route.meta.title }}</el-breadcrumb-item>
+            <el-breadcrumb-item
+              v-for="(item, i) in breadcrumbs"
+              :key="item.title + i"
+              :to="item.to && i < breadcrumbs.length - 1 ? { path: item.to } : undefined"
+            >{{ item.title }}</el-breadcrumb-item>
           </el-breadcrumb>
-          <span class="greeting">✦ 今天也要好好跑呀♪</span>
+          <span class="topbar-note" aria-hidden="true">✦ 今天也要好好跑呀</span>
         </div>
-        <div class="right">
-          <el-dropdown @command="handleCommand">
-            <span class="user-info">
-              <el-avatar :size="30" :src="userStore.userInfo?.avatar">
-                {{ userStore.userInfo?.nickname?.charAt(0) || 'U' }}
-              </el-avatar>
-              <span class="nickname">{{ userStore.userInfo?.nickname || userStore.userInfo?.username }}</span>
-              <el-icon><ArrowDown /></el-icon>
+
+        <div class="topbar__right">
+          <div v-if="clubs.length" class="club-switch">
+            <span class="club-switch__label">当前跑团</span>
+            <el-select
+              :model-value="clubValue"
+              size="small"
+              class="club-select"
+              placeholder="选择跑团"
+              aria-label="切换当前跑团"
+              @change="handleClubChange"
+            >
+              <el-option v-for="c in clubs" :key="c.id" :label="c.name" :value="c.id" />
+            </el-select>
+          </div>
+
+          <div class="user-chip">
+            <el-avatar :size="34" :src="userStore.userInfo?.avatar || undefined" class="user-avatar">
+              {{ avatarText }}
+            </el-avatar>
+            <span class="user-meta">
+              <span class="user-name">{{ userStore.userInfo?.nickname || userStore.userInfo?.username || '未登录用户' }}</span>
+              <span class="user-role">{{ roleText }}</span>
             </span>
-            <template #dropdown>
-              <el-dropdown-menu>
-                <el-dropdown-item command="profile">
-                  <el-icon><UserFilled /></el-icon> 个人中心
-                </el-dropdown-item>
-                <el-dropdown-item command="logout" divided>
-                  <el-icon><SwitchButton /></el-icon> 退出登录
-                </el-dropdown-item>
-              </el-dropdown-menu>
-            </template>
-          </el-dropdown>
+          </div>
+
+          <el-tooltip content="退出登录" placement="bottom">
+            <button type="button" class="icon-btn logout-btn" aria-label="退出登录" @click="handleLogout">
+              <el-icon><SwitchButton /></el-icon>
+            </button>
+          </el-tooltip>
         </div>
       </header>
 
-      <!-- 主内容 -->
       <main class="main-content">
         <router-view />
       </main>
@@ -109,152 +111,381 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessageBox, ElMessage } from 'element-plus'
+import {
+  HomeFilled, Flag, Calendar, Position, Money, Trophy, Picture, DataAnalysis,
+  User, Fold, Expand, SwitchButton, Close
+} from '@element-plus/icons-vue'
 import { useUserStore } from '@/store/user'
+import { pageClubs } from '@/api/club'
+import { roleLabel } from '@/utils/display'
 import elysiaMark from '@/assets/elysia/elysia-mark.png'
 
 const route = useRoute()
 const router = useRouter()
 const userStore = useUserStore()
+
 const isCollapse = ref(false)
+const isMobile = ref(false)
+const mobileOpen = ref(false)
+const clubs = ref([])
 
-const activeMenu = computed(() => route.path)
+const sideCollapsed = computed(() => !isMobile.value && isCollapse.value)
 
-function handleCommand(command) {
-  if (command === 'logout') {
-    ElMessageBox.confirm('确定退出登录吗？', '提示', { type: 'warning' }).then(() => {
-      userStore.logout()
-      ElMessage.success('已退出登录')
-      router.push('/login')
-    }).catch(() => {})
-  } else if (command === 'profile') {
-    ElMessage.info('个人中心（示例）')
+const navGroups = computed(() => {
+  const groups = [
+    {
+      label: '工作台',
+      items: [{ path: '/dashboard', title: '首页', icon: HomeFilled }]
+    },
+    {
+      label: '社群运营',
+      items: [
+        { path: '/club', title: '跑团广场', icon: Flag },
+        { path: '/activity', title: '活动管理', icon: Calendar },
+        { path: '/checkin', title: '签到管理', icon: Position }
+      ]
+    },
+    {
+      label: '运营管理',
+      items: [
+        { path: '/fee', title: '费用管理', icon: Money },
+        { path: '/point', title: '积分激励', icon: Trophy },
+        { path: '/content', title: '相册公告', icon: Picture },
+        { path: '/stats', title: '出勤统计', icon: DataAnalysis }
+      ]
+    }
+  ]
+  if (userStore.isAdmin) {
+    groups.push({ label: '系统管理', items: [{ path: '/system/user', title: '用户管理', icon: User }] })
+  }
+  return groups
+})
+
+// 详情页也保持对应的父菜单选中
+const activeMenu = computed(() => {
+  if (route.meta.parent) return route.meta.parent
+  return route.path
+})
+
+const breadcrumbs = computed(() => {
+  const m = route.meta || {}
+  if (route.path === '/dashboard') return [{ title: '首页' }]
+  const list = [{ title: '首页', to: '/dashboard' }]
+  if (m.group) {
+    list.push({ title: m.group, to: m.parent || undefined })
+  }
+  if (m.title && m.title !== m.group) list.push({ title: m.title })
+  return list
+})
+
+const roleText = computed(() => {
+  const roles = userStore.userInfo?.roles || userStore.roles || []
+  return roles.length ? roles.map(roleLabel).join(' / ') : '跑友'
+})
+const avatarText = computed(() => {
+  const n = userStore.userInfo?.nickname || userStore.userInfo?.username || 'U'
+  return n.charAt(0).toUpperCase()
+})
+
+const clubValue = computed(() => {
+  const id = userStore.currentClubId
+  return id ? Number(id) : undefined
+})
+
+let mq
+function syncViewport() {
+  isMobile.value = window.innerWidth <= 960
+  if (!isMobile.value) mobileOpen.value = false
+}
+function onMqChange(e) { isMobile.value = e.matches; if (!e.matches) mobileOpen.value = false }
+
+async function loadClubs() {
+  try {
+    const res = await pageClubs({ pageNum: 1, pageSize: 100 })
+    clubs.value = res.data?.list || []
+    if (clubs.value.length) {
+      const stored = Number(userStore.currentClubId)
+      if (!stored || !clubs.value.some((c) => Number(c.id) === stored)) {
+        userStore.setCurrentClub(clubs.value[0].id)
+      }
+    } else {
+      userStore.setCurrentClub(null)
+    }
+  } catch (e) {
+    clubs.value = []
   }
 }
+
+function handleClubChange(id) {
+  userStore.setCurrentClub(id)
+  const c = clubs.value.find((x) => Number(x.id) === Number(id))
+  if (c) ElMessage.success(`已切换到「${c.name}」`)
+}
+
+function goHome() { router.push('/dashboard') }
+function onSelect() { if (isMobile.value) mobileOpen.value = false }
+
+function handleLogout() {
+  ElMessageBox.confirm('退出后需要重新登录，确定退出吗？', '退出登录', {
+    type: 'warning',
+    confirmButtonText: '退出登录',
+    cancelButtonText: '取消'
+  }).then(() => {
+    userStore.logout()
+    ElMessage.success('已退出登录')
+    router.push('/login')
+  }).catch(() => {})
+}
+
+watch(() => route.fullPath, () => { mobileOpen.value = false })
+
+onMounted(() => {
+  mq = window.matchMedia('(max-width: 960px)')
+  isMobile.value = mq.matches
+  if (mq.addEventListener) mq.addEventListener('change', onMqChange)
+  loadClubs()
+})
+onBeforeUnmount(() => {
+  if (mq && mq.removeEventListener) mq.removeEventListener('change', onMqChange)
+})
 </script>
 
 <style scoped lang="scss">
-/* ===== 爱莉希雅主题 · 浮岛式布局（悬浮圆角侧栏 + 毛玻璃） ===== */
 .layout-container {
   position: relative;
   display: flex;
-  gap: 0;
   height: 100vh;
   padding: 16px;
-  box-sizing: border-box;
   overflow: hidden;
   background:
-    radial-gradient(circle at 8% 0%, rgba(247, 200, 224, 0.55) 0%, transparent 42%),
-    radial-gradient(circle at 100% 100%, rgba(201, 176, 232, 0.5) 0%, transparent 45%),
-    linear-gradient(135deg, #faf1f8 0%, #f3ecfa 100%);
+    radial-gradient(circle at 6% 0%, rgba(243, 211, 228, 0.5) 0%, transparent 34%),
+    radial-gradient(circle at 100% 100%, rgba(221, 208, 236, 0.45) 0%, transparent 38%),
+    #f7f3f9;
 }
-
-/* 背景柔光斑 */
 .bg-glow {
   position: absolute;
   border-radius: 50%;
-  filter: blur(70px);
+  filter: blur(80px);
   pointer-events: none;
-  opacity: 0.5;
+  opacity: 0.35;
 }
-.bg-glow-1 { width: 360px; height: 360px; background: #f7c8e0; top: -120px; left: 30%; }
-.bg-glow-2 { width: 320px; height: 320px; background: #c9b0e8; bottom: -140px; right: 6%; }
+.bg-glow-1 { width: 320px; height: 320px; background: #f4d9e7; top: -120px; left: 32%; }
+.bg-glow-2 { width: 280px; height: 280px; background: #e2d2ee; bottom: -130px; right: 8%; }
 
-/* ---- 浮岛侧栏：悬浮圆角卡片 + 毛玻璃 ---- */
+/* ===== 侧栏 ===== */
 .sidebar {
   position: relative;
-  z-index: 2;
-  width: 224px;
+  z-index: 20;
+  width: 232px;
   flex: none;
   display: flex;
   flex-direction: column;
-  border-radius: 20px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(247, 232, 246, 0.72) 100%);
-  backdrop-filter: blur(18px) saturate(1.1);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 16px 40px rgba(180, 130, 190, 0.28), inset 0 0 0 1px rgba(233, 166, 196, 0.25);
-  transition: width 0.28s;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 14px 36px rgba(108, 74, 124, 0.1), inset 0 0 0 1px rgba(234, 220, 234, 0.5);
+  transition: width 0.24s ease, transform 0.24s ease;
   overflow: hidden;
-
-  &.is-collapse { width: 64px; }
-
-  .logo {
-    height: 58px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    color: var(--elysia-deep);
-    border-bottom: 1px solid rgba(233, 166, 196, 0.28);
-    .logo-mark { width: 30px; height: 26px; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(120, 80, 140, 0.35)); }
-    .logo-text { font-size: 15px; font-weight: 700; white-space: nowrap; letter-spacing: 1px; }
-  }
-
-  :deep(.el-menu) { border-right: none; background: transparent; flex: 1; }
-  :deep(.el-menu-item) {
-    color: #7d5b93;
-    margin: 6px 10px;
-    border-radius: 12px;
-    transition: all 0.22s;
-    height: 44px;
-    line-height: 44px;
-  }
-  :deep(.el-menu-item:hover) {
-    background: rgba(247, 200, 224, 0.45);
-    color: var(--elysia-deep);
-  }
-  :deep(.el-menu-item.is-active) {
-    background: linear-gradient(135deg, #f7c8e0 0%, #e9a6c4 100%);
-    color: #6e4e8e !important;
-    font-weight: 700;
-    box-shadow: 0 6px 16px rgba(233, 166, 196, 0.5);
-  }
+  &.is-collapse { width: 74px; }
 }
-
-.sidebar-foot {
+.logo {
+  height: 68px;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 10px 0 12px;
-  border-top: 1px solid rgba(233, 166, 196, 0.28);
-  .foot-quote { font-size: 12px; color: #b58cc5; font-style: italic; letter-spacing: 0.5px; }
-  .collapse-btn { font-size: 18px; cursor: pointer; color: #b98fc9; }
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 0 18px;
+  color: var(--elysia-deep);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--elysia-border-soft);
+  cursor: pointer;
+  text-align: left;
+  flex: none;
+  .logo-mark {
+    width: 34px; height: 30px; object-fit: contain; flex: none;
+    filter: drop-shadow(0 2px 4px rgba(110, 74, 130, 0.2));
+  }
+  .logo-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .logo-text { font-size: 15px; font-weight: 700; white-space: nowrap; letter-spacing: 0.4px; color: var(--elysia-deep); }
+  .logo-sub { font-size: 10px; color: var(--elysia-text-mute); letter-spacing: 0.4px; white-space: nowrap; }
 }
+.sidebar.is-collapse .logo { padding: 0; justify-content: center; }
 
-/* ---- 右侧主区 ---- */
+.side-nav { flex: 1; overflow-y: auto; padding: 8px 0 6px; }
+.nav-group + .nav-group { margin-top: 2px; }
+.nav-group__label {
+  font-size: 11px;
+  color: var(--elysia-text-mute);
+  letter-spacing: 1px;
+  padding: 10px 22px 4px;
+  user-select: none;
+}
+.sidebar :deep(.el-menu) { border-right: none; background: transparent; }
+.sidebar :deep(.el-menu--collapse) { width: 100%; }
+.sidebar :deep(.el-menu-item) {
+  color: #6e5a7b;
+  height: 42px;
+  line-height: 42px;
+  margin: 2px 10px;
+  padding: 0 12px !important;
+  border-radius: 12px;
+  font-size: 14px;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.sidebar :deep(.el-menu-item .el-icon) { font-size: 17px; margin-right: 9px; width: 18px; }
+.sidebar :deep(.el-menu--collapse .el-menu-item) { padding: 0 !important; justify-content: center; margin: 4px 10px; }
+.sidebar :deep(.el-menu--collapse .el-menu-item .el-icon) { margin-right: 0; }
+.sidebar :deep(.el-menu-item:hover) { background: var(--elysia-primary-softer); color: var(--elysia-primary); }
+.sidebar :deep(.el-menu-item.is-active) {
+  background: #f1e2eb;
+  color: #7f3c69 !important;
+  font-weight: 650;
+  box-shadow: inset 3px 0 0 rgba(163, 86, 138, 0.55);
+}
+.sidebar-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 50px;
+  padding: 8px 14px 10px;
+  border-top: 1px solid var(--elysia-border-soft);
+}
+.foot-quote { font-size: 11px; color: var(--elysia-text-mute); letter-spacing: 0.3px; white-space: nowrap; }
+.collapse-btn, .icon-btn {
+  width: 34px; height: 34px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #8d7898;
+  cursor: pointer;
+  font-size: 17px;
+  transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+  flex: none;
+}
+.collapse-btn:hover, .icon-btn:hover { background: var(--elysia-primary-softer); color: var(--elysia-primary); border-color: var(--elysia-border-soft); }
+.sidebar.is-collapse .sidebar-foot { justify-content: center; padding-left: 0; padding-right: 0; }
+
+/* ===== 主区 ===== */
 .main-wrap {
   position: relative;
-  z-index: 2;
+  z-index: 5;
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
   margin-left: 16px;
 }
-
 .topbar {
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 56px;
-  padding: 0 18px;
+  gap: 12px;
+  height: 62px;
+  padding: 0 16px 0 20px;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 8px 24px rgba(200, 160, 200, 0.18);
-  .left { display: flex; align-items: center; gap: 14px; }
-  .greeting { font-size: 13px; color: #c096c2; margin-left: 4px; letter-spacing: 0.5px; }
-  .user-info { display: flex; align-items: center; gap: 8px; cursor: pointer; }
-  .nickname { font-size: 14px; color: #6e4e8e; font-weight: 500; }
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 24px rgba(108, 74, 124, 0.08);
 }
+.topbar__left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.topbar-note {
+  font-size: 12px;
+  color: #ad9bb5;
+  padding-left: 10px;
+  margin-left: 2px;
+  border-left: 1px solid var(--elysia-border-soft);
+  white-space: nowrap;
+}
+.topbar :deep(.el-breadcrumb) { font-size: 13px; white-space: nowrap; }
+.topbar :deep(.el-breadcrumb__inner) { color: var(--elysia-text-sub); font-weight: 450; }
+.topbar :deep(.el-breadcrumb__inner.is-link:hover) { color: var(--elysia-primary); }
+.topbar :deep(.el-breadcrumb__item:last-child .el-breadcrumb__inner) { color: var(--elysia-deep); font-weight: 600; }
+.topbar__right { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+.club-switch { display: flex; align-items: center; gap: 7px; }
+.club-switch__label { font-size: 12px; color: var(--elysia-text-mute); white-space: nowrap; }
+.club-select { width: 148px; }
+.club-select :deep(.el-select__wrapper) { min-height: 34px; border-radius: 10px; background: var(--elysia-surface-soft); box-shadow: 0 0 0 1px var(--elysia-border) inset; }
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 10px 4px 4px;
+  border-radius: 999px;
+  background: var(--elysia-surface-soft);
+  border: 1px solid var(--elysia-border-soft);
+  min-width: 0;
+}
+.user-avatar { background: var(--elysia-primary-soft); color: var(--elysia-primary-active); font-weight: 650; flex: none; }
+.user-meta { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.user-name { font-size: 13px; font-weight: 600; color: var(--elysia-deep); max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.user-role { font-size: 10px; color: var(--elysia-text-mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 110px; }
+.logout-btn { color: #9a85a5; }
 
 .main-content {
   flex: 1;
-  overflow: auto;
-  padding: 16px 2px 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 18px 2px 26px;
+}
+
+.sidebar-mask { display: none; }
+
+/* ===== 平板 / 手机 ===== */
+@media (max-width: 1120px) {
+  .topbar-note { display: none; }
+}
+@media (max-width: 960px) {
+  .layout-container { padding: 0; }
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: 256px !important;
+    border-radius: 0 22px 22px 0;
+    transform: translateX(-105%);
+    z-index: 60;
+    box-shadow: 12px 0 40px rgba(74, 48, 88, 0.18);
+  }
+  .sidebar.is-mobile-open { transform: translateX(0); }
+  .sidebar-mask {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgba(58, 38, 68, 0.3);
+    backdrop-filter: blur(1px);
+  }
+  .main-wrap { margin-left: 0; }
+  .topbar {
+    height: 58px;
+    border-radius: 0 0 16px 16px;
+    border-left: none; border-right: none; border-top: none;
+    padding: 0 12px 0 8px;
+    box-shadow: 0 4px 18px rgba(108, 74, 124, 0.08);
+  }
+  .topbar-note { display: none; }
+  .main-content { padding: 14px 12px 22px; }
+  .user-chip { padding: 3px; background: transparent; border-color: transparent; }
+  .user-meta { display: none; }
+  .club-switch__label { display: none; }
+  .club-select { width: 128px; }
+  .topbar :deep(.el-breadcrumb__item:not(:last-child)) { display: none; }
+}
+@media (max-width: 520px) {
+  .club-select { width: 112px; }
+  .topbar { gap: 6px; }
+  .user-chip { display: none; }
 }
 </style>
