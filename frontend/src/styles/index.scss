@@ -3,9 +3,9 @@
    浣庨ケ鍜岀矇绱?+ 娓呯埥鐣欑櫧锛涘搧鐗岃鑹插彧鍋氶櫔浼达紝涓嶅共鎵颁俊鎭笌鎿嶄綔銆?   ============================================================= */
 :root {
   /* ---- 鍝佺墝鑹?---- */
-  --elysia-primary: #a3568a;
-  --elysia-primary-hover: #8f4677;
-  --elysia-primary-active: #7f3c69;
+  --elysia-primary: #984d7c;
+  --elysia-primary-hover: #82416c;
+  --elysia-primary-active: #71365d;
   --elysia-primary-soft: #f3e3ec;
   --elysia-primary-softer: #faf3f8;
   --elysia-rose: #d58cb6;
@@ -28,7 +28,7 @@
   --elysia-border-soft: #f2e8f1;
   --elysia-text: #453750;
   --elysia-text-sub: #776881;
-  --elysia-text-mute: #988ba2;
+  --elysia-text-mute: #817488;
 
   /* ---- 鍦嗚 ---- */
   --elysia-radius-sm: 8px;
@@ -53,11 +53,11 @@
 
   /* ---- Element Plus 涓婚鍙橀噺 ---- */
   --el-color-primary: var(--elysia-primary);
-  --el-color-primary-light-3: #b979a3;
-  --el-color-primary-light-5: #cc9dbb;
-  --el-color-primary-light-7: #e2c5d8;
-  --el-color-primary-light-8: #eee0e9;
-  --el-color-primary-light-9: #f9f2f7;
+  --el-color-primary-light-3: #b1749a;
+  --el-color-primary-light-5: #c998b8;
+  --el-color-primary-light-7: #dfc1d4;
+  --el-color-primary-light-8: #ecdae6;
+  --el-color-primary-light-9: #f8f0f5;
   --el-color-primary-dark-2: var(--elysia-primary-hover);
 
   --el-color-success: var(--elysia-success);

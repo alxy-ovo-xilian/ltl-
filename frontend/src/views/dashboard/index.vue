@@ -152,7 +152,7 @@
     <div class="system-strip" aria-label="系统信息">
       <span class="system-strip__item"><span class="system-strip__key">系统版本</span>v1.0.0 · 中期版</span>
       <span class="system-strip__divider"></span>
-      <span class="system-strip__item"><span class="system-strip__key">技术栈</span>Spring Boot 3.5 + Vue 3.5 + MySQL 9.x</span>
+      <span class="system-strip__item"><span class="system-strip__key">技术栈</span>Spring Boot 3.2.5 + Vue 3.5 + MySQL 8</span>
       <span class="system-strip__divider"></span>
       <span class="system-strip__item system-strip__status"><span class="status-dot"></span>后端运行中</span>
     </div>
@@ -441,7 +441,7 @@ onMounted(loadAll)
   display: inline-flex; align-items: center; justify-content: center;
   font-size: 21px;
 }
-.stat-tile--rose .stat-tile__icon { background: #f8e7f0; color: #a3568a; }
+.stat-tile--rose .stat-tile__icon { background: #f8e7f0; color: var(--elysia-primary); }
 .stat-tile--lilac .stat-tile__icon { background: #f0eaf9; color: #7c67aa; }
 .stat-tile--sky .stat-tile__icon { background: #e9f1fa; color: #5c7fa9; }
 .stat-tile--green .stat-tile__icon { background: #eaf3ed; color: #4d8762; }

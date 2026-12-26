@@ -24,7 +24,7 @@
             :collapse-transition="false"
             background-color="transparent"
             text-color="#6e5a7b"
-            active-text-color="#7f3c69"
+            active-text-color="var(--elysia-primary-active)"
             router
             @select="onSelect"
           >
@@ -261,8 +261,8 @@ onBeforeUnmount(() => {
   padding: 16px;
   overflow: hidden;
   background:
-    radial-gradient(circle at 6% 0%, rgba(243, 211, 228, 0.5) 0%, transparent 34%),
-    radial-gradient(circle at 100% 100%, rgba(221, 208, 236, 0.45) 0%, transparent 38%),
+    radial-gradient(circle at 6% 0%, rgba(243, 211, 228, 0.34) 0%, transparent 34%),
+    radial-gradient(circle at 100% 100%, rgba(221, 208, 236, 0.3) 0%, transparent 38%),
     #f7f3f9;
 }
 .bg-glow {
@@ -270,7 +270,7 @@ onBeforeUnmount(() => {
   border-radius: 50%;
   filter: blur(80px);
   pointer-events: none;
-  opacity: 0.35;
+  opacity: 0.26;
 }
 .bg-glow-1 { width: 320px; height: 320px; background: #f4d9e7; top: -120px; left: 32%; }
 .bg-glow-2 { width: 280px; height: 280px; background: #e2d2ee; bottom: -130px; right: 8%; }
@@ -343,7 +343,7 @@ onBeforeUnmount(() => {
 .sidebar :deep(.el-menu-item:hover) { background: var(--elysia-primary-softer); color: var(--elysia-primary); }
 .sidebar :deep(.el-menu-item.is-active) {
   background: #f1e2eb;
-  color: #7f3c69 !important;
+  color: var(--elysia-primary-active) !important;
   font-weight: 650;
   box-shadow: inset 3px 0 0 rgba(163, 86, 138, 0.55);
 }
