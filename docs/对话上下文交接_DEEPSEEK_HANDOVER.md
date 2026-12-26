@@ -21,7 +21,7 @@
 | 学生 / 作者 | 李滕龙 · 青岛恒星科技学院 · 大数据与智能信息工程学院 · 软件工程 · 校号 2304455 |
 | 指导教师 | 袁倩敏（文档批注作者） |
 | 工作目录层级 | `runclub/{backend, frontend, docs, db}` |
-| 最新 commit | `da55e93`（见 §11 提交历史） |
+| 最新 commit | `5612e94`（交接文档）；此前最新为 `52334d7`（用户视觉微调）与 `da55e93`（见 §11 提交历史） |
 
 ### 技术栈（当前实际版本，已升级）
 - 后端：**Spring Boot 3.5.3**、MyBatis-Plus 3.5.7、**mysql-connector-j 9.3.0**、JDK 21、JWT（jjwt 0.12.5）、Knife4j 4.5.0、EasyExcel 3.3.4
@@ -281,7 +281,16 @@ frontend/index.html  (title 已修中文乱码，加 <link rel="icon" href="/fav
 
 ## 11. 近期 commit 历史（最新在前）
 
+> **注意：本对话结束、git push 前，远端出现了一个用户自己提交的 `52334d7 refine elysia system visual theme`**：
+> - 调深了主色：`--elysia-primary #a3568a → #984d7c`，hover `#8f4677→#82416c`，active `#7f3c69→#71365d`，text-mute `#988ba2→#817488`，及对应 light-3/5/7/8/9
+> - layout：active-text-color 改用 `var(--elysia-primary-active)`，背景渐变透明度降为 0.34/0.30，bg-glow opacity 0.35→0.26；sidebar is-active color 用变量
+> - dashboard：把系统信息里的技术栈文字**改回了 `Spring Boot 3.2.5 + Vue 3.5 + MySQL 8`**（用户本人的选择，与“版本号已升 3.5.3 / 9.3.0”的说法不再一致；如需统一可再改，但先问用户）；另 stat-tile--rose 图标 color 改 var(--elysia-primary)
+> - 该提交在 da55e93 之上，本对话把交接文档 rebase 到了它上面（`5612e94`），再次 push 成功
+> - 说明用户本人后续可能还会直接在 GitHub 上改前端，**下次 push 前先 `git fetch` 再 rebase**
+
 ```
+5612e94 docs: 新增对话上下文交接文档(供新对话导入使用)
+52334d7 refine elysia system visual theme (用户本人)
 da55e93 docs: 更新中期报告系统截图(图2-10登录~图2-15活动详情共6张)为界面统一改版后的新版界面
 8597fd5 feat(ui): 全系统界面统一改版——统一设计令牌/侧栏分组导航/面包屑/当前跑团切换/统计卡片可点击/近期活动与待办/相册卡片/统计图表/移动端适配/表单校验/弹窗滚动/空状态统一；保留爱莉希雅主题与全部业务功能
 a7cb53a docs: 同步更新中期报告界面截图(图2-11工作台~图2-15活动详情共5张；图2-10登录未变保持原图；不增删图片)
