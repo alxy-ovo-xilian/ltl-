@@ -22,8 +22,8 @@
 
   /* ---- 涓€ц壊 ---- */
   --elysia-bg: #f7f3f9;
-  --elysia-surface: #ffffff;
-  --elysia-surface-soft: #fbf8fc;
+  --elysia-surface: rgba(255, 255, 255, 0.62);
+  --elysia-surface-soft: rgba(255, 255, 255, 0.48);
   --elysia-border: #eadcea;
   --elysia-border-soft: #f2e8f1;
   --elysia-text: #453750;
@@ -91,7 +91,7 @@
   --el-border-color-lighter: #f3ebf3;
   --el-fill-color-light: #faf6fb;
   --el-fill-color-lighter: #fcf9fd;
-  --el-bg-color: #ffffff;
+  --el-bg-color: rgba(255, 255, 255, 0.62);
   --el-bg-color-page: var(--elysia-bg);
   --el-border-radius-base: 10px;
   --el-border-radius-small: 8px;
@@ -218,6 +218,7 @@ a { color: var(--elysia-primary); text-decoration: none; }
   border: 1px solid var(--elysia-border) !important;
   box-shadow: var(--elysia-shadow-soft) !important;
   background: var(--elysia-surface) !important;
+  backdrop-filter: blur(14px);
   overflow: hidden;
   transition: box-shadow 0.24s ease, border-color 0.24s ease;
 }
@@ -341,9 +342,10 @@ a { color: var(--elysia-primary); text-decoration: none; }
 
 /* ===== 琛ㄦ牸 ===== */
 .el-table {
-  --el-table-header-bg-color: #f7f1f8;
+  --el-table-header-bg-color: rgba(247, 241, 248, 0.66);
+  --el-table-tr-bg-color: rgba(255, 255, 255, 0.4);
   --el-table-header-text-color: #5b4568;
-  --el-table-row-hover-bg-color: #fbf5f9;
+  --el-table-row-hover-bg-color: rgba(251, 245, 249, 0.62);
   --el-table-border-color: var(--elysia-border-soft);
   --el-table-text-color: var(--elysia-text);
   background: transparent;
@@ -351,7 +353,7 @@ a { color: var(--elysia-primary); text-decoration: none; }
   border-radius: 12px;
 }
 .el-table th.el-table__cell {
-  background: #f7f1f8 !important;
+  background: rgba(247, 241, 248, 0.66) !important;
   color: #5b4568 !important;
   font-weight: 600;
   height: 46px;

@@ -28,11 +28,11 @@
             <div class="person-cell">
               <span class="avatar-badge">
                 <img v-if="row.avatar" :src="row.avatar" alt="" />
-                <template v-else>{{ (row.nickname || row.username || '用').charAt(0) }}</template>
+                <template v-else>{{ displayName(row).charAt(0) }}</template>
               </span>
               <div>
-                <div class="person-cell__name">{{ row.nickname || '未填写昵称' }}</div>
-                <div class="person-cell__sub">@{{ row.username }}</div>
+                <div class="person-cell__name">{{ displayName(row) }}</div>
+                <div class="person-cell__sub">@{{ displayUsername(row) }}</div>
               </div>
             </div>
           </template>
@@ -89,10 +89,10 @@
     <el-dialog v-model="detailDialog" title="用户资料" width="500px" append-to-body>
       <template v-if="detailUser">
         <div class="detail-head">
-          <span class="detail-avatar">{{ (detailUser.nickname || detailUser.username || '用').charAt(0) }}</span>
+          <span class="detail-avatar">{{ displayName(detailUser).charAt(0) }}</span>
           <div class="detail-head__info">
-            <span class="detail-name">{{ detailUser.nickname || '未填写昵称' }}</span>
-            <span class="detail-username">@{{ detailUser.username }}</span>
+            <span class="detail-name">{{ displayName(detailUser) }}</span>
+            <span class="detail-username">@{{ displayUsername(detailUser) }}</span>
           </div>
           <el-tag :type="detailUser.status === 1 ? 'success' : 'danger'" size="small">
             <span class="tag-dot"></span>{{ detailUser.status === 1 ? '正常' : '禁用' }}
@@ -104,8 +104,8 @@
         </div>
         <div class="detail-grid">
           <div class="detail-item"><span>用户 ID</span><strong>#{{ detailUser.id }}</strong></div>
-          <div class="detail-item"><span>用户名</span><strong>{{ detailUser.username }}</strong></div>
-          <div class="detail-item"><span>昵称</span><strong>{{ detailUser.nickname || '—' }}</strong></div>
+          <div class="detail-item"><span>用户名</span><strong>{{ displayUsername(detailUser) }}</strong></div>
+          <div class="detail-item"><span>昵称</span><strong>{{ displayName(detailUser) }}</strong></div>
           <div class="detail-item"><span>手机号</span><strong>{{ detailUser.phone || '—' }}</strong></div>
           <div class="detail-item"><span>性别</span><strong>{{ genderText(detailUser.gender) }}</strong></div>
           <div class="detail-item"><span>账号状态</span><strong>{{ detailUser.status === 1 ? '正常' : '禁用' }}</strong></div>
@@ -125,9 +125,11 @@ import { ref, reactive, onMounted } from 'vue'
 import { Search, Lock } from '@element-plus/icons-vue'
 import { pageUsers } from '@/api/auth'
 import { formatDateTime } from '@/utils/display'
+import { useUserStore } from '@/store/user'
 import PageHeader from '@/components/PageHeader.vue'
 import ElysiaEmpty from '@/components/ElysiaEmpty.vue'
 
+const userStore = useUserStore()
 const loading = ref(false)
 const list = ref([])
 const total = ref(0)
@@ -135,6 +137,20 @@ const query = reactive({ pageNum: 1, pageSize: 10, username: '' })
 
 const detailDialog = ref(false)
 const detailUser = ref(null)
+
+function isCurrentAdmin(user) {
+  return userStore.isAdmin && Number(user?.id) === Number(userStore.userInfo?.id)
+}
+
+function displayName(user) {
+  if (isCurrentAdmin(user)) return '管理员'
+  return user?.nickname || '未填写昵称'
+}
+
+function displayUsername(user) {
+  if (isCurrentAdmin(user)) return '管理员'
+  return user?.username || '—'
+}
 
 function genderText(g) {
   return ['未知', '男', '女'][g] || '未知'

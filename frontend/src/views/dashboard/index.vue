@@ -195,7 +195,9 @@ const roleText = computed(() => {
   const roles = userStore.userInfo?.roles || userStore.roles || []
   return roles.length ? roles.map(roleLabel).join(' / ') : '跑友'
 })
-const displayName = computed(() => userStore.userInfo?.nickname || userStore.userInfo?.username || '跑友')
+const displayName = computed(() => userStore.isAdmin
+  ? '管理员'
+  : (userStore.userInfo?.nickname || userStore.userInfo?.username || '跑友'))
 
 const greeting = computed(() => {
   const h = new Date().getHours()

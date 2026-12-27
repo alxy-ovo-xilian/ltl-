@@ -1,5 +1,7 @@
 <template>
   <div class="layout-container" :class="{ 'is-mobile': isMobile }">
+    <div class="module-background" :style="{ backgroundImage: `url(${pageBackground})` }" aria-hidden="true"></div>
+    <div class="module-background-veil" aria-hidden="true"></div>
     <!-- 背景柔光：低饱和粉紫 -->
     <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
     <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
@@ -90,7 +92,7 @@
               {{ avatarText }}
             </el-avatar>
             <span class="user-meta">
-              <span class="user-name">{{ userStore.userInfo?.nickname || userStore.userInfo?.username || '未登录用户' }}</span>
+              <span class="user-name">{{ userDisplayName }}</span>
               <span class="user-role">{{ roleText }}</span>
             </span>
           </div>
@@ -122,6 +124,14 @@ import { useUserStore } from '@/store/user'
 import { pageClubs } from '@/api/club'
 import { roleLabel } from '@/utils/display'
 import elysiaMark from '@/assets/elysia/elysia-mark.png'
+import bgSystem from '@/assets/elysia/backgrounds/bg-system.webp'
+import bgClub from '@/assets/elysia/backgrounds/bg-club.webp'
+import bgActivity from '@/assets/elysia/backgrounds/bg-activity.webp'
+import bgCheckin from '@/assets/elysia/backgrounds/bg-checkin.webp'
+import bgStats from '@/assets/elysia/backgrounds/bg-stats.webp'
+import bgFee from '@/assets/elysia/backgrounds/bg-fee.webp'
+import bgPoint from '@/assets/elysia/backgrounds/bg-point.webp'
+import bgContent from '@/assets/elysia/backgrounds/bg-content.webp'
 
 const route = useRoute()
 const router = useRouter()
@@ -133,6 +143,21 @@ const mobileOpen = ref(false)
 const clubs = ref([])
 
 const sideCollapsed = computed(() => !isMobile.value && isCollapse.value)
+const pageBackground = computed(() => {
+  const backgrounds = [
+    ['/dashboard', bgSystem],
+    ['/club', bgClub],
+    ['/activity', bgActivity],
+    ['/checkin', bgCheckin],
+    ['/fee', bgFee],
+    ['/point', bgPoint],
+    ['/content', bgContent],
+    ['/stats', bgStats],
+    ['/system/user', bgSystem]
+  ]
+  const match = backgrounds.find(([path]) => route.path === path || route.path.startsWith(`${path}/`))
+  return match?.[1] || bgSystem
+})
 
 const navGroups = computed(() => {
   const groups = [
@@ -185,8 +210,12 @@ const roleText = computed(() => {
   const roles = userStore.userInfo?.roles || userStore.roles || []
   return roles.length ? roles.map(roleLabel).join(' / ') : '跑友'
 })
+const userDisplayName = computed(() => {
+  if (userStore.isAdmin) return '管理员'
+  return userStore.userInfo?.nickname || userStore.userInfo?.username || '未登录用户'
+})
 const avatarText = computed(() => {
-  const n = userStore.userInfo?.nickname || userStore.userInfo?.username || 'U'
+  const n = userDisplayName.value || 'U'
   return n.charAt(0).toUpperCase()
 })
 
@@ -260,17 +289,34 @@ onBeforeUnmount(() => {
   height: 100vh;
   padding: 16px;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 6% 0%, rgba(243, 211, 228, 0.34) 0%, transparent 34%),
-    radial-gradient(circle at 100% 100%, rgba(221, 208, 236, 0.3) 0%, transparent 38%),
-    #f7f3f9;
+  background: #f7f3f9;
+}
+.module-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 1;
+  filter: saturate(0.82) brightness(0.98);
+  transition: background-image 0.3s ease, opacity 0.3s ease;
+  pointer-events: none;
+}
+.module-background-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(135deg, rgba(250, 247, 251, 0.28), rgba(247, 243, 249, 0.36));
+  pointer-events: none;
 }
 .bg-glow {
   position: absolute;
+  z-index: 2;
   border-radius: 50%;
   filter: blur(80px);
   pointer-events: none;
-  opacity: 0.26;
+  opacity: 0.08;
 }
 .bg-glow-1 { width: 320px; height: 320px; background: #f4d9e7; top: -120px; left: 32%; }
 .bg-glow-2 { width: 280px; height: 280px; background: #e2d2ee; bottom: -130px; right: 8%; }
@@ -284,8 +330,8 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   border-radius: 22px;
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(18px);
+  background: rgba(255, 255, 255, 0.54);
+  backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow: 0 14px 36px rgba(108, 74, 124, 0.1), inset 0 0 0 1px rgba(234, 220, 234, 0.5);
   transition: width 0.24s ease, transform 0.24s ease;
@@ -392,7 +438,7 @@ onBeforeUnmount(() => {
   height: 62px;
   padding: 0 16px 0 20px;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.54);
   backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow: 0 8px 24px rgba(108, 74, 124, 0.08);
