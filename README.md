@@ -47,17 +47,15 @@ mysql -uroot -p < db/seed.sql
 
 ### 3. 启动后端
 ```bash
-cd backend
-# 配置数据库密码（二选一）
-# 方式A：环境变量（推荐）
-#   Windows: set DB_PASSWORD=你的密码  DB_USERNAME=root
-#   Linux/Mac: export DB_PASSWORD=你的密码 DB_USERNAME=root
-# 方式B：修改 src/main/resources/application-dev.yml 的 datasource
+# Windows 本地启动（从仓库根目录运行；需要先构建 target/runclub-1.0.0.jar）
+.\backend\run-local.ps1
 
-mvn spring-boot:run
-# 或打包后运行
-mvn clean package -DskipTests
-java -jar target/runclub-1.0.0.jar
+# 其他环境：进入 backend 后用环境变量传入数据库凭据，不要把真实密码写入配置文件
+#   cd backend
+#   Windows: $env:DB_PASSWORD='你的密码'; $env:DB_USERNAME='root'
+#   Linux/Mac: export DB_PASSWORD='你的密码' DB_USERNAME='root'
+#   mvn spring-boot:run
+# 或先执行 mvn clean package -DskipTests，再运行 java -jar target/runclub-1.0.0.jar
 ```
 - 后端端口：**8080**
 - 健康检查：http://localhost:8080/api/v1/health
