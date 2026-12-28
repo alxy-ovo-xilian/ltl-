@@ -535,6 +535,12 @@ onBeforeUnmount(() => {
 .theme-run-club :global(.album-cover__placeholder) { background: linear-gradient(135deg, #e3eee9, #f0e4d9); color: #6f9b8e; }
 .theme-run-club :global(.page-shell) { color: #294a43; }
 .theme-run-club :global(.el-card), .theme-run-club :global(.hero-card), .theme-run-club :global(.stat-tile) { border-color: rgba(255,255,255,.86); }
+.theme-run-club :global(.balance-mark) { display: none; }
+.theme-run-club :global(.balance-panel) { border-color: #c9e3d9; background: radial-gradient(circle at 86% 30%, rgba(188, 231, 216, .55) 0%, transparent 46%), linear-gradient(120deg, #fff 0%, #effaf6 100%); }
+.theme-run-club :global(.rank-badge) { background: #e8f5f0; color: #397b68; }
+.theme-run-club :global(.el-tabs__active-bar) { background: #2f9b78 !important; }
+.theme-run-club :global(.el-tabs__item.is-active) { color: #2f9b78 !important; }
+.theme-run-club .sidebar :deep(.el-menu-item.is-active) { background: #dff3eb; color: #1e7558 !important; box-shadow: inset 3px 0 0 rgba(47, 155, 120, .55); }
 
 /* ===== 主区 ===== */
 .main-wrap {
