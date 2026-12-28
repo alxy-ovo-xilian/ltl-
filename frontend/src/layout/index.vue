@@ -294,6 +294,7 @@ function syncViewport() {
 function chooseBackgroundSet(id) {
   activeBackgroundSetId.value = id
   localStorage.setItem('runclub-background-set', id)
+  window.dispatchEvent(new CustomEvent('runclub-background-change', { detail: id }))
 }
 function onMqChange(e) { isMobile.value = e.matches; if (!e.matches) mobileOpen.value = false }
 

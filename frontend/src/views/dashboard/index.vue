@@ -21,7 +21,7 @@
           </el-button>
         </div>
       </div>
-      <div class="hero-elysia" aria-hidden="true">
+      <div v-if="!isRunClubTheme" class="hero-elysia" aria-hidden="true">
         <img :src="elysiaHeart" alt="" class="hero-char" />
         <span class="hero-quote">“如你所见，今天也要好好跑♪”</span>
       </div>
@@ -160,7 +160,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, computed, onMounted, watch } from 'vue'
+import { ref, reactive, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import {
   Calendar, Position, Trophy, Flag, Money, DataAnalysis, Picture, Plus,
@@ -187,6 +187,10 @@ const activities = ref([])
 const pendingCounts = reactive({ activities: 0, applies: 0, bills: 0, billsAmount: 0 })
 const stats = reactive({ clubs: 0, activities: 0, members: 0, todayCheckin: 0 })
 const todayCheckinKnown = ref(false)
+const isRunClubTheme = ref(localStorage.getItem('runclub-background-set') === 'run-club')
+function syncBackgroundTheme(event) {
+  isRunClubTheme.value = event.detail === 'run-club'
+}
 
 const currentClub = computed(() => clubs.value.find((c) => Number(c.id) === Number(userStore.currentClubId)) || null)
 const isManager = computed(() => userStore.isManager)
@@ -381,7 +385,11 @@ async function loadAll() {
 }
 
 watch(() => userStore.clubVersion, loadAll)
-onMounted(loadAll)
+onMounted(() => {
+  loadAll()
+  window.addEventListener('runclub-background-change', syncBackgroundTheme)
+})
+onBeforeUnmount(() => window.removeEventListener('runclub-background-change', syncBackgroundTheme))
 </script>
 
 <style scoped lang="scss">
