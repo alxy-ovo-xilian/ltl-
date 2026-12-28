@@ -40,6 +40,9 @@
 
       <div class="sidebar-foot">
         <div v-show="!sideCollapsed" class="foot-quote">✦ 愿一切美好如约而至</div>
+        <button type="button" class="settings-btn" aria-label="背景设置" title="背景设置" @click="openBackgroundDialog">
+          <el-icon><Setting /></el-icon>
+        </button>
         <button
           v-if="!isMobile"
           type="button"
@@ -55,6 +58,35 @@
         </button>
       </div>
     </aside>
+
+    <el-dialog v-model="backgroundDialog" title="背景设置" width="720px" class="background-dialog" destroy-on-close>
+      <div class="background-dialog__intro">
+        <div>
+          <div class="background-dialog__title">选择背景套装</div>
+          <div class="background-dialog__desc">切换后，各个模块会使用这套背景中的对应画面。</div>
+        </div>
+        <el-tag type="success" effect="plain">当前使用</el-tag>
+      </div>
+      <div class="background-set-card is-active">
+        <div class="background-set-card__head">
+          <div>
+            <div class="background-set-card__name">爱莉希雅 · 真我花园</div>
+            <div class="background-set-card__meta">8 张模块背景 · 低透明度适配 · 方案 A</div>
+          </div>
+          <el-icon class="background-set-card__check"><CircleCheckFilled /></el-icon>
+        </div>
+        <div class="background-thumbs">
+          <div v-for="item in backgroundSet.items" :key="item.key" class="background-thumb">
+            <img :src="item.src" :alt="item.label" />
+            <span>{{ item.label }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="background-dialog__future">
+        <el-icon><Plus /></el-icon>
+        <span>以后可以在这里添加新的背景套装</span>
+      </div>
+    </el-dialog>
 
     <div class="main-wrap">
       <header class="topbar">
@@ -118,7 +150,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { ElMessageBox, ElMessage } from 'element-plus'
 import {
   HomeFilled, Flag, Calendar, Position, Money, Trophy, Picture, DataAnalysis,
-  User, Fold, Expand, SwitchButton, Close
+  User, Fold, Expand, SwitchButton, Close, Setting, CircleCheckFilled, Plus
 } from '@element-plus/icons-vue'
 import { useUserStore } from '@/store/user'
 import { pageClubs } from '@/api/club'
@@ -141,6 +173,25 @@ const isCollapse = ref(false)
 const isMobile = ref(false)
 const mobileOpen = ref(false)
 const clubs = ref([])
+const backgroundDialog = ref(false)
+
+const backgroundSet = {
+  id: 'elysia-garden',
+  name: '爱莉希雅 · 真我花园',
+  items: [
+    { key: 'system', label: '首页', src: bgSystem },
+    { key: 'club', label: '跑团广场', src: bgClub },
+    { key: 'activity', label: '活动管理', src: bgActivity },
+    { key: 'checkin', label: '签到管理', src: bgCheckin },
+    { key: 'stats', label: '出勤统计', src: bgStats },
+    { key: 'fee', label: '费用管理', src: bgFee },
+    { key: 'point', label: '积分激励', src: bgPoint },
+    { key: 'content', label: '相册公告', src: bgContent }
+  ]
+}
+function openBackgroundDialog() {
+  backgroundDialog.value = true
+}
 
 const sideCollapsed = computed(() => !isMobile.value && isCollapse.value)
 const pageBackground = computed(() => {
@@ -404,6 +455,15 @@ onBeforeUnmount(() => {
   border-top: 1px solid var(--elysia-border-soft);
 }
 .foot-quote { font-size: 11px; color: var(--elysia-text-mute); letter-spacing: 0.3px; white-space: nowrap; }
+.settings-btn {
+  width: 34px; height: 34px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid transparent; border-radius: 10px;
+  background: transparent; color: #8d7898; cursor: pointer; font-size: 17px;
+  transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+  flex: none;
+}
+.settings-btn:hover { background: var(--elysia-primary-softer); color: var(--elysia-primary); border-color: var(--elysia-border-soft); }
 .collapse-btn, .icon-btn {
   width: 34px; height: 34px;
   display: inline-flex; align-items: center; justify-content: center;
@@ -418,6 +478,24 @@ onBeforeUnmount(() => {
 }
 .collapse-btn:hover, .icon-btn:hover { background: var(--elysia-primary-softer); color: var(--elysia-primary); border-color: var(--elysia-border-soft); }
 .sidebar.is-collapse .sidebar-foot { justify-content: center; padding-left: 0; padding-right: 0; }
+
+:global(.background-dialog) { border-radius: 18px; overflow: hidden; }
+:global(.background-dialog .el-dialog__header) { margin-right: 0; padding: 20px 22px 12px; border-bottom: 1px solid var(--elysia-border-soft); }
+:global(.background-dialog .el-dialog__body) { padding: 18px 22px 22px; }
+.background-dialog__intro { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.background-dialog__title { color: var(--elysia-deep); font-size: 15px; font-weight: 700; }
+.background-dialog__desc { margin-top: 4px; color: var(--elysia-text-mute); font-size: 12px; }
+.background-set-card { padding: 14px; border: 1px solid var(--elysia-border-soft); border-radius: 15px; background: rgba(255,255,255,.66); }
+.background-set-card.is-active { border-color: rgba(177, 112, 159, .55); box-shadow: 0 0 0 2px rgba(177,112,159,.09); }
+.background-set-card__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.background-set-card__name { color: var(--elysia-deep); font-size: 14px; font-weight: 650; }
+.background-set-card__meta { margin-top: 4px; color: var(--elysia-text-mute); font-size: 11px; }
+.background-set-card__check { color: var(--elysia-primary); font-size: 22px; }
+.background-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+.background-thumb { overflow: hidden; border: 1px solid rgba(228, 211, 229, .9); border-radius: 10px; background: rgba(255,255,255,.75); }
+.background-thumb img { display: block; width: 100%; height: 72px; object-fit: cover; filter: saturate(.78) brightness(1.04); }
+.background-thumb span { display: block; padding: 6px 7px; color: var(--elysia-text-sub); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.background-dialog__future { display: flex; align-items: center; gap: 7px; margin-top: 12px; padding: 10px 12px; border: 1px dashed var(--elysia-border); border-radius: 11px; color: var(--elysia-text-mute); font-size: 12px; }
 
 /* ===== 主区 ===== */
 .main-wrap {
@@ -528,6 +606,10 @@ onBeforeUnmount(() => {
   .club-switch__label { display: none; }
   .club-select { width: 128px; }
   .topbar :deep(.el-breadcrumb__item:not(:last-child)) { display: none; }
+}
+@media (max-width: 640px) {
+  :global(.background-dialog) { width: calc(100% - 28px) !important; }
+  .background-thumbs { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 520px) {
   .club-select { width: 112px; }
