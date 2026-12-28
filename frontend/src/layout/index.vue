@@ -67,16 +67,16 @@
         </div>
         <el-tag type="success" effect="plain">当前使用</el-tag>
       </div>
-      <div class="background-set-card is-active">
+      <div v-for="set in backgroundSets" :key="set.id" class="background-set-card" :class="{ 'is-active': activeBackgroundSetId === set.id }" @click="chooseBackgroundSet(set.id)">
         <div class="background-set-card__head">
           <div>
-            <div class="background-set-card__name">爱莉希雅 · 真我花园</div>
-            <div class="background-set-card__meta">8 张模块背景 · 低透明度适配 · 方案 A</div>
+            <div class="background-set-card__name">{{ set.name }}</div>
+            <div class="background-set-card__meta">{{ set.meta }}</div>
           </div>
-          <el-icon class="background-set-card__check"><CircleCheckFilled /></el-icon>
+          <el-icon v-if="activeBackgroundSetId === set.id" class="background-set-card__check"><CircleCheckFilled /></el-icon>
         </div>
         <div class="background-thumbs">
-          <div v-for="item in backgroundSet.items" :key="item.key" class="background-thumb">
+          <div v-for="item in set.items" :key="item.key" class="background-thumb">
             <img :src="item.src" :alt="item.label" />
             <span>{{ item.label }}</span>
           </div>
@@ -164,6 +164,14 @@ import bgStats from '@/assets/elysia/backgrounds/bg-stats.webp'
 import bgFee from '@/assets/elysia/backgrounds/bg-fee.webp'
 import bgPoint from '@/assets/elysia/backgrounds/bg-point.webp'
 import bgContent from '@/assets/elysia/backgrounds/bg-content.webp'
+import runSystem from '@/assets/running/backgrounds/run-system.svg'
+import runClub from '@/assets/running/backgrounds/run-club.svg'
+import runActivity from '@/assets/running/backgrounds/run-activity.svg'
+import runCheckin from '@/assets/running/backgrounds/run-checkin.svg'
+import runStats from '@/assets/running/backgrounds/run-stats.svg'
+import runFee from '@/assets/running/backgrounds/run-fee.svg'
+import runPoint from '@/assets/running/backgrounds/run-point.svg'
+import runContent from '@/assets/running/backgrounds/run-content.svg'
 
 const route = useRoute()
 const router = useRouter()
@@ -175,10 +183,8 @@ const mobileOpen = ref(false)
 const clubs = ref([])
 const backgroundDialog = ref(false)
 
-const backgroundSet = {
-  id: 'elysia-garden',
-  name: '爱莉希雅 · 真我花园',
-  items: [
+const backgroundSets = [
+  { id: 'elysia-garden', name: '爱莉希雅 · 真我花园', meta: '8 张模块背景 · 低透明度适配 · 方案 A', items: [
     { key: 'system', label: '首页', src: bgSystem },
     { key: 'club', label: '跑团广场', src: bgClub },
     { key: 'activity', label: '活动管理', src: bgActivity },
@@ -187,25 +193,29 @@ const backgroundSet = {
     { key: 'fee', label: '费用管理', src: bgFee },
     { key: 'point', label: '积分激励', src: bgPoint },
     { key: 'content', label: '相册公告', src: bgContent }
-  ]
-}
+  ] },
+  { id: 'run-club', name: '晨曦跑团 · 城市晨跑', meta: '8 张跑团主题背景 · 路线与社群氛围', items: [
+    { key: 'system', label: '首页', src: runSystem },
+    { key: 'club', label: '跑团广场', src: runClub },
+    { key: 'activity', label: '活动管理', src: runActivity },
+    { key: 'checkin', label: '签到管理', src: runCheckin },
+    { key: 'stats', label: '出勤统计', src: runStats },
+    { key: 'fee', label: '费用管理', src: runFee },
+    { key: 'point', label: '积分激励', src: runPoint },
+    { key: 'content', label: '相册公告', src: runContent }
+  ] }
+]
+const activeBackgroundSetId = ref('elysia-garden')
+const backgroundSet = computed(() => backgroundSets.find((set) => set.id === activeBackgroundSetId.value) || backgroundSets[0])
 function openBackgroundDialog() {
   backgroundDialog.value = true
 }
 
 const sideCollapsed = computed(() => !isMobile.value && isCollapse.value)
 const pageBackground = computed(() => {
-  const backgrounds = [
-    ['/dashboard', bgSystem],
-    ['/club', bgClub],
-    ['/activity', bgActivity],
-    ['/checkin', bgCheckin],
-    ['/fee', bgFee],
-    ['/point', bgPoint],
-    ['/content', bgContent],
-    ['/stats', bgStats],
-    ['/system/user', bgSystem]
-  ]
+  const routeKeys = { system: '/dashboard', club: '/club', activity: '/activity', checkin: '/checkin', stats: '/stats', fee: '/fee', point: '/point', content: '/content' }
+  const backgrounds = backgroundSet.value.items.map((item) => [routeKeys[item.key], item.src])
+  backgrounds.push(['/system/user', backgroundSet.value.items[0].src])
   const match = backgrounds.find(([path]) => route.path === path || route.path.startsWith(`${path}/`))
   return match?.[1] || bgSystem
 })
@@ -279,6 +289,9 @@ let mq
 function syncViewport() {
   isMobile.value = window.innerWidth <= 960
   if (!isMobile.value) mobileOpen.value = false
+}
+function chooseBackgroundSet(id) {
+  activeBackgroundSetId.value = id
 }
 function onMqChange(e) { isMobile.value = e.matches; if (!e.matches) mobileOpen.value = false }
 
@@ -485,7 +498,8 @@ onBeforeUnmount(() => {
 .background-dialog__intro { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
 .background-dialog__title { color: var(--elysia-deep); font-size: 15px; font-weight: 700; }
 .background-dialog__desc { margin-top: 4px; color: var(--elysia-text-mute); font-size: 12px; }
-.background-set-card { padding: 14px; border: 1px solid var(--elysia-border-soft); border-radius: 15px; background: rgba(255,255,255,.66); }
+.background-set-card { padding: 14px; margin-bottom: 12px; border: 1px solid var(--elysia-border-soft); border-radius: 15px; background: rgba(255,255,255,.66); cursor: pointer; transition: border-color .18s, box-shadow .18s, transform .18s; }
+.background-set-card:hover { transform: translateY(-1px); border-color: rgba(177, 112, 159, .4); }
 .background-set-card.is-active { border-color: rgba(177, 112, 159, .55); box-shadow: 0 0 0 2px rgba(177,112,159,.09); }
 .background-set-card__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .background-set-card__name { color: var(--elysia-deep); font-size: 14px; font-weight: 650; }
