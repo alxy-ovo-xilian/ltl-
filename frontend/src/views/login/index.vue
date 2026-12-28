@@ -1,5 +1,5 @@
 <template>
-  <div class="login-container">
+  <div class="login-container" :class="{ 'theme-run-club': isRunClubTheme }">
     <!-- 爱莉希雅主题：往世乐土大厅背景 + 樱色柔光 -->
     <div class="bg-hall"></div>
     <div class="bg-veil"></div>
@@ -34,7 +34,7 @@
       </div>
 
       <!-- 爱莉希雅主视觉 -->
-      <div class="elysia-stage">
+      <div v-if="!isRunClubTheme" class="elysia-stage">
         <img class="elysia-char" :src="elysiaHeart" alt="爱莉希雅" />
         <div class="elysia-quote">“如你所见，今天也要好好跑♪”</div>
       </div>
@@ -43,16 +43,21 @@
 </template>
 
 <script setup>
-import { ref, reactive } from 'vue'
+import { ref, reactive, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { User, Lock } from '@element-plus/icons-vue'
 import { useUserStore } from '@/store/user'
 import elysiaHeart from '@/assets/elysia/character-heart.webp'
+import runClubBackground from '@/assets/running/photos/run-club.jpg'
 
 const router = useRouter()
 const route = useRoute()
 const userStore = useUserStore()
+const isRunClubTheme = ref(localStorage.getItem('runclub-background-set') === 'run-club')
+function syncBackgroundTheme(event) {
+  isRunClubTheme.value = event.detail === 'run-club'
+}
 
 const formRef = ref()
 const loading = ref(false)
@@ -82,6 +87,9 @@ async function handleLogin() {
     }
   })
 }
+
+onMounted(() => window.addEventListener('runclub-background-change', syncBackgroundTheme))
+onBeforeUnmount(() => window.removeEventListener('runclub-background-change', syncBackgroundTheme))
 </script>
 
 <style scoped lang="scss">
@@ -106,12 +114,19 @@ async function handleLogin() {
   transform: scale(1.04);
   filter: saturate(1.05) brightness(1.02);
 }
+.theme-run-club .bg-hall {
+  background-image: url('@/assets/running/photos/run-club.jpg');
+  filter: saturate(1.08) brightness(.88);
+}
 /* 粉色柔光纱，让前景文字读得清 */
 .bg-veil {
   position: absolute;
   inset: 0;
   background: linear-gradient(135deg, rgba(251, 234, 243, 0.55) 0%, rgba(232, 220, 245, 0.45) 50%, rgba(246, 217, 233, 0.55) 100%);
   backdrop-filter: blur(2px);
+}
+.theme-run-club .bg-veil {
+  background: linear-gradient(135deg, rgba(223, 244, 239, .72), rgba(215, 234, 248, .58) 52%, rgba(247, 240, 217, .62));
 }
 
 /* 漂浮光斑 */
@@ -124,6 +139,8 @@ async function handleLogin() {
 }
 .orb-1 { width: 420px; height: 420px; background: #f7c8e0; top: -120px; left: -80px; }
 .orb-2 { width: 380px; height: 380px; background: #c9b0e8; bottom: -140px; right: -60px; animation-delay: -4s; }
+.theme-run-club .orb-1 { background: #8fd8c4; }
+.theme-run-club .orb-2 { background: #8fc4e8; }
 
 /* 星芒点阵 */
 .bg-sparkle {
@@ -190,6 +207,13 @@ async function handleLogin() {
   border-radius: 22px;
   box-shadow: 0 18px 50px rgba(110, 74, 130, 0.18), 0 0 0 1px rgba(234, 220, 234, 0.55) inset;
 }
+.theme-run-club .login-box { box-shadow: 0 18px 50px rgba(31, 91, 105, .22), 0 0 0 1px rgba(206, 235, 232, .7) inset; }
+.theme-run-club .login-header .deco-star { color: #218b78; text-shadow: 0 0 12px rgba(66, 178, 153, .5); }
+.theme-run-club .login-header h2 { color: #194f59; }
+.theme-run-club .login-header .deco-line { background: linear-gradient(90deg, #45ad96, #6caed3); }
+.theme-run-club .login-btn { background: #2f9b78 !important; box-shadow: 0 8px 20px rgba(39, 132, 113, .28); }
+.theme-run-club .login-btn:hover { background: #248764 !important; }
+.theme-run-club .login-tip { color: #426d73; }
 .login-header {
   text-align: center;
   margin-bottom: 26px;
