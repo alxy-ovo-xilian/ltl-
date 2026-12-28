@@ -376,6 +376,23 @@ onBeforeUnmount(() => {
   background: linear-gradient(135deg, rgba(250, 247, 251, 0.28), rgba(247, 243, 249, 0.36));
   pointer-events: none;
 }
+.theme-run-club {
+  --elysia-primary: #2f9b78;
+  --elysia-primary-hover: #248764;
+  --elysia-primary-active: #1e7558;
+  --elysia-primary-soft: #dff3eb;
+  --elysia-primary-softer: #edf9f5;
+  --elysia-deep: #244a43;
+  --elysia-text-sub: #49645f;
+  --elysia-text-mute: #78908a;
+  --elysia-border: #c9e3d9;
+  --elysia-border-soft: #deeee8;
+  --elysia-rose: #f39a55;
+  --elysia-bg: #edf7f3;
+}
+.theme-run-club .module-background-veil { background: linear-gradient(135deg, rgba(255, 252, 241, .2), rgba(237, 247, 243, .28)); }
+.theme-run-club .module-background { filter: saturate(1.12) brightness(1.02); }
+.theme-run-club .bg-glow { display: none; }
 .bg-glow {
   position: absolute;
   z-index: 2;
@@ -516,6 +533,8 @@ onBeforeUnmount(() => {
 .theme-run-club :global(.elysia-empty__halo) { background: linear-gradient(135deg, rgba(225, 239, 233, .95), rgba(241, 232, 221, .95)); border-color: rgba(111, 155, 142, .28); }
 .theme-run-club :global(.hero-elysia) { display: none; }
 .theme-run-club :global(.album-cover__placeholder) { background: linear-gradient(135deg, #e3eee9, #f0e4d9); color: #6f9b8e; }
+.theme-run-club :global(.page-shell) { color: #294a43; }
+.theme-run-club :global(.el-card), .theme-run-club :global(.hero-card), .theme-run-club :global(.stat-tile) { border-color: rgba(255,255,255,.86); }
 
 /* ===== 主区 ===== */
 .main-wrap {
