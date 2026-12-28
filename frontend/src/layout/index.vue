@@ -1,5 +1,5 @@
 <template>
-  <div class="layout-container" :class="{ 'is-mobile': isMobile }">
+  <div class="layout-container" :class="[{ 'is-mobile': isMobile }, `theme-${activeBackgroundSetId}`]">
     <div class="module-background" :style="{ backgroundImage: `url(${pageBackground})` }" aria-hidden="true"></div>
     <div class="module-background-veil" aria-hidden="true"></div>
     <!-- 背景柔光：低饱和粉紫 -->
@@ -10,7 +10,7 @@
 
     <aside class="sidebar" :class="{ 'is-collapse': sideCollapsed, 'is-mobile-open': mobileOpen }" aria-label="侧边导航">
       <button type="button" class="logo" aria-label="返回首页" @click="goHome">
-        <img class="logo-mark" :src="elysiaMark" alt="爱莉希雅" />
+        <img class="logo-mark" :src="activeBackgroundSetId === 'run-club' ? runMark : elysiaMark" :alt="activeBackgroundSetId === 'run-club' ? '跑团' : '爱莉希雅'" />
         <span v-show="!sideCollapsed" class="logo-copy">
           <span class="logo-text">路跑社群管理</span>
           <span class="logo-sub">Run Club Console</span>
@@ -172,6 +172,7 @@ import runStats from '@/assets/running/backgrounds/run-stats.svg'
 import runFee from '@/assets/running/backgrounds/run-fee.svg'
 import runPoint from '@/assets/running/backgrounds/run-point.svg'
 import runContent from '@/assets/running/backgrounds/run-content.svg'
+import runMark from '@/assets/running/run-mark.svg'
 
 const route = useRoute()
 const router = useRouter()
@@ -205,7 +206,7 @@ const backgroundSets = [
     { key: 'content', label: '相册公告', src: runContent }
   ] }
 ]
-const activeBackgroundSetId = ref('elysia-garden')
+const activeBackgroundSetId = ref(localStorage.getItem('runclub-background-set') || 'elysia-garden')
 const backgroundSet = computed(() => backgroundSets.find((set) => set.id === activeBackgroundSetId.value) || backgroundSets[0])
 function openBackgroundDialog() {
   backgroundDialog.value = true
@@ -292,6 +293,7 @@ function syncViewport() {
 }
 function chooseBackgroundSet(id) {
   activeBackgroundSetId.value = id
+  localStorage.setItem('runclub-background-set', id)
 }
 function onMqChange(e) { isMobile.value = e.matches; if (!e.matches) mobileOpen.value = false }
 
@@ -510,6 +512,10 @@ onBeforeUnmount(() => {
 .background-thumb img { display: block; width: 100%; height: 72px; object-fit: cover; filter: saturate(.78) brightness(1.04); }
 .background-thumb span { display: block; padding: 6px 7px; color: var(--elysia-text-sub); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .background-dialog__future { display: flex; align-items: center; gap: 7px; margin-top: 12px; padding: 10px 12px; border: 1px dashed var(--elysia-border); border-radius: 11px; color: var(--elysia-text-mute); font-size: 12px; }
+.theme-run-club :global(.elysia-empty__img) { display: none; }
+.theme-run-club :global(.elysia-empty__halo) { background: linear-gradient(135deg, rgba(225, 239, 233, .95), rgba(241, 232, 221, .95)); border-color: rgba(111, 155, 142, .28); }
+.theme-run-club :global(.hero-elysia) { display: none; }
+.theme-run-club :global(.album-cover__placeholder) { background: linear-gradient(135deg, #e3eee9, #f0e4d9); color: #6f9b8e; }
 
 /* ===== 主区 ===== */
 .main-wrap {
