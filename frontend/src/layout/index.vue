@@ -39,7 +39,7 @@
       </div>
 
       <div class="sidebar-foot">
-        <div v-show="!sideCollapsed" class="foot-quote">✦ 愿一切美好如约而至</div>
+        <div v-if="!sideCollapsed && activeBackgroundSetId !== 'run-club'" class="foot-quote">✦ 愿一切美好如约而至</div>
         <button type="button" class="settings-btn" aria-label="背景设置" title="背景设置" @click="openBackgroundDialog">
           <el-icon><Setting /></el-icon>
         </button>
@@ -164,14 +164,14 @@ import bgStats from '@/assets/elysia/backgrounds/bg-stats.webp'
 import bgFee from '@/assets/elysia/backgrounds/bg-fee.webp'
 import bgPoint from '@/assets/elysia/backgrounds/bg-point.webp'
 import bgContent from '@/assets/elysia/backgrounds/bg-content.webp'
-import runSystem from '@/assets/running/backgrounds/run-system.svg'
-import runClub from '@/assets/running/backgrounds/run-club.svg'
-import runActivity from '@/assets/running/backgrounds/run-activity.svg'
-import runCheckin from '@/assets/running/backgrounds/run-checkin.svg'
-import runStats from '@/assets/running/backgrounds/run-stats.svg'
-import runFee from '@/assets/running/backgrounds/run-fee.svg'
-import runPoint from '@/assets/running/backgrounds/run-point.svg'
-import runContent from '@/assets/running/backgrounds/run-content.svg'
+import runSystem from '@/assets/running/photos/run-system.jpg'
+import runClub from '@/assets/running/photos/run-club.jpg'
+import runActivity from '@/assets/running/photos/run-activity.jpg'
+import runCheckin from '@/assets/running/photos/run-checkin.jpg'
+import runStats from '@/assets/running/photos/run-stats.jpg'
+import runFee from '@/assets/running/photos/run-fee.jpg'
+import runPoint from '@/assets/running/photos/run-point.jpg'
+import runContent from '@/assets/running/photos/run-content.jpg'
 import runMark from '@/assets/running/run-mark.svg'
 
 const route = useRoute()
