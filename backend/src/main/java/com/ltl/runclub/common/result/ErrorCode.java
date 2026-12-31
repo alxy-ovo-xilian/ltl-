@@ -25,6 +25,9 @@ public enum ErrorCode {
     FORBIDDEN(2003, "无权限访问"),
     USER_NOT_FOUND(2004, "用户不存在"),
     TOKEN_INVALID(2005, "令牌无效"),
+    USERNAME_EXISTS(2006, "用户名已存在"),
+    PHONE_EXISTS(2007, "手机号已被注册"),
+    ROLE_NOT_ALLOWED(2008, "该角色不支持自助注册"),
 
     // 跑团成员 3000-3999
     CLUB_NOT_FOUND(3001, "跑团不存在"),

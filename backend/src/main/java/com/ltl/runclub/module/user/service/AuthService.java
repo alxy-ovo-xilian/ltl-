@@ -5,13 +5,19 @@ import com.ltl.runclub.common.auth.JwtUtil;
 import com.ltl.runclub.common.result.ErrorCode;
 import com.ltl.runclub.common.exception.BusinessException;
 import com.ltl.runclub.module.user.dto.LoginDTO;
+import com.ltl.runclub.module.user.dto.RegisterDTO;
+import com.ltl.runclub.module.user.entity.SysRole;
 import com.ltl.runclub.module.user.entity.SysUser;
+import com.ltl.runclub.module.user.entity.SysUserRole;
+import com.ltl.runclub.module.user.mapper.SysRoleMapper;
 import com.ltl.runclub.module.user.mapper.SysUserMapper;
 import com.ltl.runclub.module.user.mapper.SysUserRoleMapper;
 import com.ltl.runclub.module.user.vo.LoginVO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
 import java.util.HashMap;
 import java.util.List;
@@ -26,6 +32,7 @@ public class AuthService {
 
     private final SysUserMapper userMapper;
     private final SysUserRoleMapper userRoleMapper;
+    private final SysRoleMapper roleMapper;
     private final JwtUtil jwtUtil;
     private final BCryptPasswordEncoder credentialEncoder = new BCryptPasswordEncoder();
 
@@ -61,5 +68,60 @@ public class AuthService {
                         .roles(roles)
                         .build())
                 .build();
+    }
+
+    /**
+     * 注册：仅开放「跑团团长 CAPTAIN」与「普通跑友 RUNNER」两种角色；
+     * 管理员(ADMIN)、跑团管理员(CLUB_ADMIN)不允许自助注册。
+     * 用户名、手机号唯一校验，密码 BCrypt 加密后入库。
+     */
+    @Transactional
+    public Long register(RegisterDTO dto) {
+        String username = dto.getUsername() == null ? null : dto.getUsername().trim();
+        String phone = StringUtils.hasText(dto.getPhone()) ? dto.getPhone().trim() : null;
+
+        // 用户名唯一
+        Long usernameCount = userMapper.selectCount(
+                Wrappers.<SysUser>lambdaQuery().eq(SysUser::getUsername, username));
+        if (usernameCount != null && usernameCount > 0) {
+            throw new BusinessException(ErrorCode.USERNAME_EXISTS);
+        }
+        // 手机号唯一（可选填）
+        if (phone != null) {
+            Long phoneCount = userMapper.selectCount(
+                    Wrappers.<SysUser>lambdaQuery().eq(SysUser::getPhone, phone));
+            if (phoneCount != null && phoneCount > 0) {
+                throw new BusinessException(ErrorCode.PHONE_EXISTS);
+            }
+        }
+
+        // 角色：缺省 RUNNER，仅允许 CAPTAIN / RUNNER
+        String roleCode = StringUtils.hasText(dto.getRoleCode())
+                ? dto.getRoleCode().trim().toUpperCase() : "RUNNER";
+        if (!"CAPTAIN".equals(roleCode) && !"RUNNER".equals(roleCode)) {
+            throw new BusinessException(ErrorCode.ROLE_NOT_ALLOWED);
+        }
+        SysRole role = roleMapper.selectOne(
+                Wrappers.<SysRole>lambdaQuery().eq(SysRole::getRoleCode, roleCode));
+        if (role == null) {
+            throw new BusinessException(ErrorCode.ROLE_NOT_ALLOWED);
+        }
+
+        SysUser user = new SysUser();
+        user.setUsername(username);
+        user.setCredential(credentialEncoder.encode(dto.getCredential()));
+        user.setNickname(StringUtils.hasText(dto.getNickname()) ? dto.getNickname().trim() : username);
+        user.setPhone(phone);
+        user.setGender(0);
+        user.setStatus(1);
+        user.setTokenVersion(0);
+        userMapper.insert(user);
+
+        SysUserRole userRole = new SysUserRole();
+        userRole.setUserId(user.getId());
+        userRole.setRoleId(role.getId());
+        userRoleMapper.insert(userRole);
+
+        return user.getId();
     }
 }

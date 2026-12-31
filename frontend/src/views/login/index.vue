@@ -31,6 +31,51 @@
         <div class="login-tip">
           测试账号：admin / captain / runner1，密码均为 123456
         </div>
+        <div class="login-switch">
+          <span v-if="!isRegister">还没有账号？</span>
+          <span v-else>已有账号？</span>
+          <el-button link type="primary" @click="toggleRegister">
+            {{ isRegister ? '返回登录' : '立即注册' }}
+          </el-button>
+        </div>
+      </div>
+
+      <!-- 注册卡片（切换显示） -->
+      <div v-if="isRegister" class="login-box register-box">
+        <div class="login-header">
+          <div class="deco-star">✦</div>
+          <h2>注册账号</h2>
+          <p>加入路跑社群，开启每一次出发</p>
+          <div class="deco-line"></div>
+        </div>
+        <el-form ref="regFormRef" :model="regForm" :rules="regRules" class="login-form" @keyup.enter="handleRegister">
+          <el-form-item prop="roleCode">
+            <el-radio-group v-model="regForm.roleCode" class="role-group">
+              <el-radio-button value="RUNNER">跑友</el-radio-button>
+              <el-radio-button value="CAPTAIN">团长</el-radio-button>
+            </el-radio-group>
+          </el-form-item>
+          <el-form-item prop="username">
+            <el-input v-model="regForm.username" placeholder="用户名（3-50位字母数字下划线）" size="large" :prefix-icon="User" clearable />
+          </el-form-item>
+          <el-form-item prop="nickname">
+            <el-input v-model="regForm.nickname" placeholder="昵称（可选）" size="large" :prefix-icon="User" clearable />
+          </el-form-item>
+          <el-form-item prop="phone">
+            <el-input v-model="regForm.phone" placeholder="手机号（可选）" size="large" clearable />
+          </el-form-item>
+          <el-form-item prop="credential">
+            <el-input v-model="regForm.credential" type="password" placeholder="密码（至少6位）" size="large" :prefix-icon="Lock" show-password />
+          </el-form-item>
+          <el-form-item prop="confirmPassword">
+            <el-input v-model="regForm.confirmPassword" type="password" placeholder="确认密码" size="large" :prefix-icon="Lock" show-password />
+          </el-form-item>
+          <el-form-item>
+            <el-button type="primary" size="large" :loading="regLoading" class="login-btn" @click="handleRegister">
+              注 册
+            </el-button>
+          </el-form-item>
+        </el-form>
       </div>
 
       <!-- 爱莉希雅主视觉 -->
@@ -48,6 +93,7 @@ import { useRouter, useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { User, Lock } from '@element-plus/icons-vue'
 import { useUserStore } from '@/store/user'
+import { register as registerApi } from '@/api/auth'
 import elysiaHeart from '@/assets/elysia/character-heart.webp'
 import runClubBackground from '@/assets/running/photos/run-club.jpg'
 
@@ -84,6 +130,73 @@ async function handleLogin() {
       // 错误已由拦截器提示
     } finally {
       loading.value = false
+    }
+  })
+}
+
+// ===== 注册 =====
+const isRegister = ref(false)
+const regLoading = ref(false)
+const regFormRef = ref()
+const regForm = reactive({
+  roleCode: 'RUNNER',
+  username: '',
+  nickname: '',
+  phone: '',
+  credential: '',
+  confirmPassword: ''
+})
+
+function validateConfirm(rule, value, callback) {
+  if (value !== regForm.credential) {
+    callback(new Error('两次输入的密码不一致'))
+  } else {
+    callback()
+  }
+}
+
+const regRules = {
+  roleCode: [{ required: true, message: '请选择身份', trigger: 'change' }],
+  username: [
+    { required: true, message: '请输入用户名', trigger: 'blur' },
+    { min: 3, max: 50, message: '长度 3-50 位', trigger: 'blur' },
+    { pattern: /^[A-Za-z0-9_]+$/, message: '仅字母、数字、下划线', trigger: 'blur' }
+  ],
+  credential: [
+    { required: true, message: '请输入密码', trigger: 'blur' },
+    { min: 6, max: 64, message: '长度 6-64 位', trigger: 'blur' }
+  ],
+  confirmPassword: [
+    { required: true, message: '请再次输入密码', trigger: 'blur' },
+    { validator: validateConfirm, trigger: 'blur' }
+  ]
+}
+
+function toggleRegister() {
+  isRegister.value = !isRegister.value
+  regFormRef.value?.clearValidate?.()
+}
+
+async function handleRegister() {
+  await regFormRef.value.validate(async (valid) => {
+    if (!valid) return
+    regLoading.value = true
+    try {
+      await registerApi({
+        roleCode: regForm.roleCode,
+        username: regForm.username,
+        nickname: regForm.nickname,
+        phone: regForm.phone,
+        credential: regForm.credential
+      })
+      ElMessage.success('注册成功，请登录')
+      toggleRegister()
+      form.username = regForm.username
+      form.credential = ''
+    } catch (e) {
+      // 错误已由拦截器提示
+    } finally {
+      regLoading.value = false
     }
   })
 }
@@ -252,6 +365,25 @@ onBeforeUnmount(() => window.removeEventListener('runclub-background-change', sy
   text-align: center;
   line-height: 1.6;
 }
+.login-switch {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--elysia-text-sub);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.register-box {
+  margin-left: 24px;
+}
+.role-group {
+  width: 100%;
+  display: flex;
+}
+.role-group :deep(.el-radio-button) { flex: 1; }
+.role-group :deep(.el-radio-button__inner) { width: 100%; }
 
 @media (max-width: 1020px) {
   .login-wrap { gap: 26px; }

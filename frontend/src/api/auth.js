@@ -9,6 +9,15 @@ export function login(data) {
   })
 }
 
+// 注册
+export function register(data) {
+  return request({
+    url: '/auth/register',
+    method: 'post',
+    data
+  })
+}
+
 // 个人中心信息
 export function getProfile() {
   return request({
