@@ -120,11 +120,11 @@
           <el-form-item label="常跑地点" prop="usualPlace">
             <el-input v-model="form.usualPlace" placeholder="例如：金沙滩滨海步道" maxlength="80" />
           </el-form-item>
-          <el-form-item label="加入方式" prop="joinType">
-            <el-select v-model="form.joinType" style="width: 100%">
-              <el-option label="申请审核" :value="1" />
-              <el-option label="邀请码" :value="2" />
-            </el-select>
+          <el-form-item label="入团审核" prop="joinAudit">
+            <el-radio-group v-model="form.joinAudit" style="width: 100%">
+              <el-radio-button :value="1">需要审核</el-radio-button>
+              <el-radio-button :value="0">无需审核</el-radio-button>
+            </el-radio-group>
           </el-form-item>
           <el-form-item class="span-2" label="跑团简介" prop="intro">
             <el-input v-model="form.intro" type="textarea" :rows="3" maxlength="300" show-word-limit placeholder="介绍一下跑团的特色、活动节奏与欢迎的跑友~" />
@@ -182,12 +182,12 @@ const hasFilter = computed(() => Boolean(query.name.trim()) || query.auditStatus
 const createDialog = ref(false)
 const formRef = ref()
 const submitting = ref(false)
-const form = reactive({ name: '', city: '', usualPlace: '', joinType: 1, intro: '' })
+const form = reactive({ name: '', city: '', usualPlace: '', joinType: 1, joinAudit: 1, intro: '' })
 const rules = {
   name: [{ required: true, message: '请输入跑团名称', trigger: 'blur' }],
   city: [{ required: true, message: '请输入所在城市', trigger: 'blur' }],
   usualPlace: [{ required: true, message: '请输入常跑地点', trigger: 'blur' }],
-  joinType: [{ required: true, message: '请选择加入方式', trigger: 'change' }]
+  joinAudit: [{ required: true, message: '请选择入团审核方式', trigger: 'change' }]
 }
 
 const applyDialog = ref(false)
@@ -226,7 +226,7 @@ function handleSearch() { query.pageNum = 1; loadData() }
 function resetQuery() { query.name = ''; query.auditStatus = ''; query.pageNum = 1; loadData() }
 
 function openCreate() {
-  Object.assign(form, { name: '', city: '', usualPlace: '', joinType: 1, intro: '' })
+  Object.assign(form, { name: '', city: '', usualPlace: '', joinType: 1, joinAudit: 1, intro: '' })
   createDialog.value = true
   formRef.value?.clearValidate?.()
 }

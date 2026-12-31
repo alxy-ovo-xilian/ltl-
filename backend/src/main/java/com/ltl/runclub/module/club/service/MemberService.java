@@ -52,6 +52,11 @@ public class MemberService {
             joinDirect(clubId, userId);
             return;
         }
+        // 无需审核：直接加入
+        if (club.getJoinAudit() != null && club.getJoinAudit() == 0) {
+            joinDirect(clubId, userId);
+            return;
+        }
         // 普通申请：创建待审核申请（避免重复待审）
         Long cnt = applyMapper.selectCount(Wrappers.<ClubJoinApply>lambdaQuery()
                 .eq(ClubJoinApply::getClubId, clubId)

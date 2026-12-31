@@ -81,6 +81,16 @@ public class ClubService {
         clubMapper.updateById(club);
     }
 
+    /** 切换「入团是否需要审核」（管理员 / 团长均可） */
+    public void switchJoinAudit(Long id, Integer joinAudit) {
+        if (joinAudit == null || (joinAudit != 0 && joinAudit != 1)) {
+            throw new BusinessException(ErrorCode.PARAM_ERROR, "入团审核开关取值非法");
+        }
+        Club club = getOrThrow(id);
+        club.setJoinAudit(joinAudit);
+        clubMapper.updateById(club);
+    }
+
     /** 详情（含成员数） */
     public Map<String, Object> detail(Long id) {
         Club club = getOrThrow(id);

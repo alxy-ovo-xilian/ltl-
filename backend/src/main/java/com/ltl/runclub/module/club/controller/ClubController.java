@@ -73,4 +73,13 @@ public class ClubController {
         clubService.revoke(id, reason);
         return Result.ok();
     }
+
+    @Operation(summary = "切换入团审核开关（管理员/团长）")
+    @PutMapping("/{id}/join-audit")
+    public Result<Void> switchJoinAudit(@PathVariable Long id,
+                                        @RequestParam Integer joinAudit) {
+        clubAccessService.requireManager(id);
+        clubService.switchJoinAudit(id, joinAudit);
+        return Result.ok();
+    }
 }

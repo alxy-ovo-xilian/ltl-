@@ -48,8 +48,18 @@
             <span class="info-cell__value">{{ club.contact || '暂未填写' }}</span>
           </div>
           <div class="info-cell">
-            <span class="info-cell__label"><el-icon><Promotion /></el-icon>加入方式</span>
-            <span class="info-cell__value">{{ club.joinType === 2 ? '邀请码加入' : '申请审核加入' }}</span>
+            <span class="info-cell__label"><el-icon><Promotion /></el-icon>入团审核</span>
+            <span class="info-cell__value info-cell__value--row">
+              <span>{{ club.joinAudit === 0 ? '无需审核（直接加入）' : '需要审核（申请后团长通过）' }}</span>
+              <el-button
+                v-if="isManager"
+                link
+                type="primary"
+                size="small"
+                :loading="switchingAudit"
+                @click="toggleJoinAudit"
+              >{{ club.joinAudit === 0 ? '改为需要审核' : '改为无需审核' }}</el-button>
+            </span>
           </div>
           <div class="info-cell">
             <span class="info-cell__label"><el-icon><Calendar /></el-icon>创建时间</span>
@@ -162,7 +172,7 @@ import { ref, reactive, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus, Lock, Location, Place, User, Connection, Promotion, Calendar } from '@element-plus/icons-vue'
-import { getClub, pageMembers, pageApplies, auditApply, listGroups, createGroup } from '@/api/club'
+import { getClub, pageMembers, pageApplies, auditApply, listGroups, createGroup, switchJoinAudit } from '@/api/club'
 import { memberStats } from '@/api/stats'
 import { useUserStore } from '@/store/user'
 import { formatDateTime, clubRoleLabel } from '@/utils/display'
@@ -185,6 +195,7 @@ const groups = ref([])
 const nicknameMap = reactive({})
 const auditingId = ref(null)
 const auditingPass = ref(null)
+const switchingAudit = ref(false)
 
 function memberName(row) {
   return nicknameMap[row.userId] || `跑友 #${row.userId}`
@@ -239,6 +250,29 @@ async function doAudit(row, pass) {
   }
 }
 
+async function toggleJoinAudit() {
+  if (!club.value) return
+  const target = club.value.joinAudit === 0 ? 1 : 0
+  const tip = target === 0 ? '改为「无需审核」后，跑友申请加入将直接成为成员，不再需要你逐条通过。' : '改为「需要审核」后，跑友申请加入需要你审核通过才能加入。'
+  try {
+    await ElMessageBox.confirm(tip, target === 0 ? '切换为无需审核' : '切换为需要审核', {
+      type: 'warning',
+      confirmButtonText: '确认切换',
+      cancelButtonText: '取消'
+    })
+  } catch (e) { return }
+  switchingAudit.value = true
+  try {
+    await switchJoinAudit(clubId, target)
+    ElMessage.success('入团审核方式已更新')
+    await loadAll()
+  } catch (e) {
+    // 错误提示已由拦截器统一给出
+  } finally {
+    switchingAudit.value = false
+  }
+}
+
 async function addGroup() {
   let value
   try {
@@ -276,6 +310,7 @@ onMounted(loadAll)
 .info-cell__label { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--elysia-text-mute); }
 .info-cell__label .el-icon { font-size: 13px; color: #b097b8; }
 .info-cell__value { font-size: 13.5px; color: var(--elysia-text); font-weight: 550; word-break: break-word; line-height: 1.5; }
+.info-cell__value--row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .tabs-card :deep(.el-tabs__header) { margin-bottom: 12px; }
 .empty-wrap { padding: 12px 0 4px; }
 
