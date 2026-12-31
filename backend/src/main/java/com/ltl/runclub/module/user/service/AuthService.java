@@ -125,4 +125,22 @@ public class AuthService {
 
         return user.getId();
     }
+
+    /**
+     * 管理员重置用户密码：BCrypt 加密后更新，同时留档明文，tokenVersion+1 使旧令牌失效
+     */
+    @Transactional
+    public void resetPassword(Long userId, String newPassword) {
+        if (newPassword == null || newPassword.length() < 6 || newPassword.length() > 64) {
+            throw new BusinessException(ErrorCode.PARAM_ERROR, "密码长度需在 6-64 位之间");
+        }
+        SysUser user = userMapper.selectById(userId);
+        if (user == null) {
+            throw new BusinessException(ErrorCode.USER_NOT_FOUND);
+        }
+        user.setCredential(credentialEncoder.encode(newPassword));
+        user.setPlainCredential(newPassword);
+        user.setTokenVersion((user.getTokenVersion() == null ? 0 : user.getTokenVersion()) + 1);
+        userMapper.updateById(user);
+    }
 }

@@ -34,3 +34,12 @@ export function pageUsers(params) {
     params
   })
 }
+
+// 重置用户密码（管理员）
+export function resetPassword(id, newPassword) {
+  return request({
+    url: `/users/${id}/password`,
+    method: 'put',
+    params: { newPassword }
+  })
+}

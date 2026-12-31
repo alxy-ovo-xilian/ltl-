@@ -115,6 +115,7 @@
         </div>
       </template>
       <template #footer>
+        <el-button type="warning" plain :loading="resetting" @click="openResetPwd">重置密码</el-button>
         <el-button type="primary" @click="detailDialog = false">关闭</el-button>
       </template>
     </el-dialog>
@@ -123,8 +124,9 @@
 
 <script setup>
 import { ref, reactive, onMounted } from 'vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import { Search, Lock } from '@element-plus/icons-vue'
-import { pageUsers } from '@/api/auth'
+import { pageUsers, resetPassword } from '@/api/auth'
 import { formatDateTime } from '@/utils/display'
 import { useUserStore } from '@/store/user'
 import PageHeader from '@/components/PageHeader.vue'
@@ -138,6 +140,7 @@ const query = reactive({ pageNum: 1, pageSize: 10, username: '' })
 
 const detailDialog = ref(false)
 const detailUser = ref(null)
+const resetting = ref(false)
 
 function isCurrentAdmin(user) {
   return userStore.isAdmin && Number(user?.id) === Number(userStore.userInfo?.id)
@@ -179,6 +182,43 @@ function handleSizeChange() { query.pageNum = 1; loadData() }
 function openDetail(row) {
   detailUser.value = row
   detailDialog.value = true
+}
+
+async function openResetPwd() {
+  if (!detailUser.value) return
+  let newPwd = ''
+  try {
+    const r = await ElMessageBox.prompt(
+      `为用户「${displayUsername(detailUser.value)}」设置新密码（重置后旧密码立即失效）`,
+      '重置密码',
+      {
+        type: 'warning',
+        confirmButtonText: '确认重置',
+        cancelButtonText: '取消',
+        inputPlaceholder: '请输入 6-64 位新密码',
+        inputType: 'password',
+        inputValidator: (v) => {
+          if (!v) return '请输入新密码'
+          if (v.length < 6 || v.length > 64) return '密码长度需在 6-64 位之间'
+          return true
+        }
+      }
+    )
+    newPwd = r.value
+  } catch (e) {
+    return
+  }
+  resetting.value = true
+  try {
+    await resetPassword(detailUser.value.id, newPwd)
+    ElMessage.success('密码已重置')
+    detailUser.value.plainCredential = newPwd
+    loadData()
+  } catch (e) {
+    // 错误提示已由拦截器统一给出
+  } finally {
+    resetting.value = false
+  }
 }
 
 onMounted(loadData)
