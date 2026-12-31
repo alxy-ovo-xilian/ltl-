@@ -70,6 +70,10 @@
                   :icon="UserFilled"
                   @click="openApply(club)"
                 >申请加入</el-button>
+                <template v-if="userStore.isAdmin && club.auditStatus === 0">
+                  <el-button type="success" size="small" :icon="CircleCheck" @click="auditPass(club)">通过</el-button>
+                  <el-button type="danger" size="small" :icon="CircleClose" @click="auditReject(club)">驳回</el-button>
+                </template>
               </div>
             </div>
           </article>
@@ -153,9 +157,9 @@
 
 <script setup>
 import { ref, reactive, computed, onMounted, watch } from 'vue'
-import { ElMessage } from 'element-plus'
-import { Plus, Search, View, UserFilled, Location, Place, User } from '@element-plus/icons-vue'
-import { pageClubs, createClub, applyJoin, getClub } from '@/api/club'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { Plus, Search, View, UserFilled, Location, Place, User, CircleCheck, CircleClose } from '@element-plus/icons-vue'
+import { pageClubs, createClub, applyJoin, getClub, auditClub } from '@/api/club'
 import { useUserStore } from '@/store/user'
 import PageHeader from '@/components/PageHeader.vue'
 import ElysiaEmpty from '@/components/ElysiaEmpty.vue'
@@ -253,6 +257,48 @@ async function doApply() {
     // 错误提示已由请求拦截器统一给出
   } finally {
     applying.value = false
+  }
+}
+
+async function auditPass(club) {
+  try {
+    await ElMessageBox.confirm(`确认通过跑团「${club.name}」的入驻申请吗？`, '入驻审核', {
+      type: 'warning',
+      confirmButtonText: '通过',
+      cancelButtonText: '取消'
+    })
+  } catch (e) {
+    return
+  }
+  try {
+    await auditClub(club.id, true)
+    ElMessage.success('已通过入驻申请')
+    loadData()
+  } catch (e) {
+    // 错误提示已由拦截器给出
+  }
+}
+
+async function auditReject(club) {
+  let reason = ''
+  try {
+    const r = await ElMessageBox.prompt('请输入驳回原因', '驳回入驻申请', {
+      type: 'warning',
+      confirmButtonText: '驳回',
+      cancelButtonText: '取消',
+      inputPlaceholder: '例如：资质信息不完整，请补充后重新提交',
+      inputValidator: (v) => (v && v.trim() ? true : '驳回原因不能为空')
+    })
+    reason = r.value.trim()
+  } catch (e) {
+    return
+  }
+  try {
+    await auditClub(club.id, false, reason)
+    ElMessage.success('已驳回入驻申请')
+    loadData()
+  } catch (e) {
+    // 错误提示已由拦截器给出
   }
 }
 
