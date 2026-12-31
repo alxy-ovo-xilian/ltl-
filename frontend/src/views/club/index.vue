@@ -46,8 +46,8 @@
                   <span class="club-id">跑团编号 #{{ club.id }}</span>
                 </div>
               </div>
-              <el-tag :type="['warning', 'success', 'danger'][club.auditStatus] || 'info'" size="small">
-                <span class="tag-dot"></span>{{ ['待审核', '已通过', '已驳回'][club.auditStatus] || '未知状态' }}
+              <el-tag :type="['warning', 'success', 'danger', 'info'][club.auditStatus] || 'info'" size="small">
+                <span class="tag-dot"></span>{{ ['待审核', '已通过', '已驳回', '已撤销'][club.auditStatus] || '未知状态' }}
               </el-tag>
             </div>
 
@@ -74,6 +74,14 @@
                   <el-button type="success" size="small" :icon="CircleCheck" @click="auditPass(club)">通过</el-button>
                   <el-button type="danger" size="small" :icon="CircleClose" @click="auditReject(club)">驳回</el-button>
                 </template>
+                <el-button
+                  v-if="userStore.isAdmin && club.auditStatus === 1"
+                  type="danger"
+                  size="small"
+                  plain
+                  :icon="Delete"
+                  @click="revokeClubConfirm(club)"
+                >撤销跑团</el-button>
               </div>
             </div>
           </article>
@@ -158,8 +166,8 @@
 <script setup>
 import { ref, reactive, computed, onMounted, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { Plus, Search, View, UserFilled, Location, Place, User, CircleCheck, CircleClose } from '@element-plus/icons-vue'
-import { pageClubs, createClub, applyJoin, getClub, auditClub } from '@/api/club'
+import { Plus, Search, View, UserFilled, Location, Place, User, CircleCheck, CircleClose, Delete } from '@element-plus/icons-vue'
+import { pageClubs, createClub, applyJoin, getClub, auditClub, revokeClub } from '@/api/club'
 import { useUserStore } from '@/store/user'
 import PageHeader from '@/components/PageHeader.vue'
 import ElysiaEmpty from '@/components/ElysiaEmpty.vue'
@@ -296,6 +304,29 @@ async function auditReject(club) {
   try {
     await auditClub(club.id, false, reason)
     ElMessage.success('已驳回入驻申请')
+    loadData()
+  } catch (e) {
+    // 错误提示已由拦截器给出
+  }
+}
+
+async function revokeClubConfirm(club) {
+  let reason = ''
+  try {
+    const r = await ElMessageBox.prompt('撤销后该跑团将停止运营，成员无法再报名其活动。请输入撤销原因', '撤销跑团', {
+      type: 'warning',
+      confirmButtonText: '确认撤销',
+      cancelButtonText: '取消',
+      inputPlaceholder: '例如：长期未运营 / 违规',
+      inputValidator: (v) => (v && v.trim() ? true : '撤销原因不能为空')
+    })
+    reason = r.value.trim()
+  } catch (e) {
+    return
+  }
+  try {
+    await revokeClub(club.id, reason)
+    ElMessage.success('已撤销该跑团')
     loadData()
   } catch (e) {
     // 错误提示已由拦截器给出

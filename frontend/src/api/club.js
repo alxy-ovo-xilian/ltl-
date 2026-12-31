@@ -16,6 +16,9 @@ export function updateClub(id, data) {
 export function auditClub(id, pass, reason) {
   return request({ url: `/clubs/${id}/audit`, method: 'put', params: { pass, reason } })
 }
+export function revokeClub(id, reason) {
+  return request({ url: `/clubs/${id}/revoke`, method: 'put', params: { reason } })
+}
 
 // ===== 入团 =====
 export function applyJoin(clubId, data, params) {

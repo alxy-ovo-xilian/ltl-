@@ -64,4 +64,13 @@ public class ClubController {
         clubService.audit(id, pass, reason);
         return Result.ok();
     }
+
+    @Operation(summary = "撤销跑团（管理员）")
+    @RequireRole("ADMIN")
+    @PutMapping("/{id}/revoke")
+    public Result<Void> revoke(@PathVariable Long id,
+                               @RequestParam(required = false) String reason) {
+        clubService.revoke(id, reason);
+        return Result.ok();
+    }
 }

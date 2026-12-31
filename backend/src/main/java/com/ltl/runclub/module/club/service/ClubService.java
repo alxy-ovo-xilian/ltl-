@@ -70,6 +70,17 @@ public class ClubService {
         clubMapper.updateById(club);
     }
 
+    /** 撤销跑团（管理员）：已通过的跑团置为「已撤销」 */
+    public void revoke(Long id, String reason) {
+        Club club = getOrThrow(id);
+        if (club.getAuditStatus() == null || club.getAuditStatus() != 1) {
+            throw new BusinessException(ErrorCode.ACTIVITY_STATUS_INVALID);
+        }
+        club.setAuditStatus(3);
+        club.setAuditReason(reason);
+        clubMapper.updateById(club);
+    }
+
     /** 详情（含成员数） */
     public Map<String, Object> detail(Long id) {
         Club club = getOrThrow(id);

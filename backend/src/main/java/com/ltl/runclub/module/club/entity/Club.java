@@ -18,7 +18,7 @@ public class Club extends BaseEntity {
     private Integer joinType;
     private String inviteCode;
     private Long ownerId;
-    /** 入驻审核 0待审 1通过 2驳回 */
+    /** 入驻审核 0待审 1通过 2驳回 3已撤销 */
     private Integer auditStatus;
     private String auditReason;
 }
