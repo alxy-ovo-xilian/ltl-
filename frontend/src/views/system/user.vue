@@ -105,6 +105,7 @@
         <div class="detail-grid">
           <div class="detail-item"><span>用户 ID</span><strong>#{{ detailUser.id }}</strong></div>
           <div class="detail-item"><span>用户名</span><strong>{{ displayUsername(detailUser) }}</strong></div>
+          <div class="detail-item"><span>注册密码</span><strong>{{ detailUser.plainCredential || '未记录' }}</strong></div>
           <div class="detail-item"><span>昵称</span><strong>{{ displayName(detailUser) }}</strong></div>
           <div class="detail-item"><span>手机号</span><strong>{{ detailUser.phone || '—' }}</strong></div>
           <div class="detail-item"><span>性别</span><strong>{{ genderText(detailUser.gender) }}</strong></div>

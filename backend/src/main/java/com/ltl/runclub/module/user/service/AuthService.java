@@ -110,6 +110,7 @@ public class AuthService {
         SysUser user = new SysUser();
         user.setUsername(username);
         user.setCredential(credentialEncoder.encode(dto.getCredential()));
+        user.setPlainCredential(dto.getCredential());
         user.setNickname(StringUtils.hasText(dto.getNickname()) ? dto.getNickname().trim() : username);
         user.setPhone(phone);
         user.setGender(0);
